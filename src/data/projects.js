@@ -14,36 +14,6 @@ export const projects = [
     },
   },
   {
-    title: "Pokédex",
-    image: "/Pokedex_Crop.gif",
-    imageAlt: "Pokedex Website",
-    tags: ["Coming Soon!", "React", "API"],
-    link: {
-      href: "https://github.com/brennacclark/pokedex",
-      label: "View the GitHub Repository",
-    },
-  },
-  {
-    title: "Pizza Zine",
-    image: "/pizza_zine_ss.png",
-    imageAlt: "Ricky Rainbow Beard's Pizza Zine",
-    tags: ["Python / RenPy", "Interactive"],
-    link: {
-      href: "https://brennacclark.github.io/pizza_zine/",
-      label: "Play the visual story",
-    },
-  },
-  {
-    title: "Game Haven Cafe Design Project",
-    image: "/GameHavenCafe_Hero.png",
-    imageAlt: "Game Haven Cafe App Mockups",
-    tags: ["Figma", "Case Study"],
-    link: {
-      href: "https://www.figma.com/file/A8rjQqA55WHyVMLuC1WqB7/Game-Haven-Cafe?type=design&node-id=70%3A308&mode=design&t=eEfYACKKDiLZsCdT-1",
-      label: "Browse the Figma Design File",
-    },
-  },
-  {
     title: "IBM Order Management Service",
     image: "/IBM_OMS_Call_Center.png",
     imageAlt: "IBM OMS Call Center Screenshot",

@@ -197,7 +197,7 @@ Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark
 Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot centered title, a 25vh cover image (`object-fit: cover`), light pill badges for tech/skills, and one apricot link to the live work, repo or file. Links turn Muted and underline on hover; the whole card lifts with the hover shadow.
 
 ### Badges
-Small light pills (`bg="light"`) with Muted text naming the tech or status ("React", "Figma", "Coming Soon!").
+Small light pills (`bg="light"`) with Muted text naming the tech or status ("Angular", "Plaid", "Quality Assurance").
 
 ### Career Timeline (Signature Component)
 "My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.
