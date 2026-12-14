@@ -47,7 +47,7 @@ const Contact = () => {
         >
           <div>
             {/* Email */}
-            <a href="mailto:brennacclark@gmail.com" title="Email">
+            <a href="mailto:brennacclark@gmail.com" title="Email" aria-label="Email">
               <i
                 className="fa fa-envelope"
                 style={{ fontSize: "48px", margin: "0 15px" }}
@@ -61,6 +61,7 @@ const Contact = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="LinkedIn"
+              aria-label="LinkedIn"
             >
               <i
                 className="fa fa-linkedin"
@@ -75,6 +76,7 @@ const Contact = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
+              aria-label="GitHub"
             >
               <i
                 className="fa fa-github"
@@ -108,7 +110,12 @@ const Contact = () => {
           </ToggleButton>
         </ToggleButtonGroup>
         {/* Download Button */}
-        <a href={pdfFileName} download style={{ marginLeft: "20px" }}>
+        <a
+          href={pdfFileName}
+          download
+          aria-label="Download resume PDF"
+          style={{ marginLeft: "20px" }}
+        >
           <i
             className="fa fa-download"
             style={{ fontSize: "48px", margin: "0 15px" }}
