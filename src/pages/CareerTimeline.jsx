@@ -312,7 +312,7 @@ const CareerTimeline = () => {
         </h5>
         <p>
           Lead the planning, creation, and delivery of digital content for local
-          businesses and artists. Reseponsibilites include developing and
+          businesses and artists. Responsibilities include developing and
           deploying custom websites, creating social media and marketing
           content, and analyzing user interactions and engagement.
         </p>

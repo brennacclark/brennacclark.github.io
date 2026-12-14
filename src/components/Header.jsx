@@ -39,14 +39,11 @@ const Header = () => {
             Brenna Clark
           </Link>
         </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="basic-navbar-nav"
-          onClick={() => setExpanded(expanded ? false : "expanded")}
-        >
+        <Navbar.Toggle aria-controls="basic-navbar-nav">
           <i className="fa fa-bars" style={{ color: "black" }}></i>
         </Navbar.Toggle>
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ml-auto">
+          <Nav className="ms-auto">
             <Nav.Link as="div">
               <Link
                 className="nav-item"

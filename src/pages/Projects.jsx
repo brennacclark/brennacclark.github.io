@@ -135,7 +135,7 @@ const Projects = () => {
                 </Card.Text>
                 <Card.Text>
                   <a
-                    href="https://www.ibm.com/products/order-management?utm_content=SRCWW&p1=Search&p4=43700071233519147&p5=e&gclid=CjwKCAjwv-2pBhB-EiwAtsQZFAmNiGZdgjkUNeKhkDeCyyKKizNxudmzGiD8TjeYl_TikdGAC4LGMhoCQZ0QAvD_BwE&gclsrc=aw.ds"
+                    href="https://www.ibm.com/products/order-management"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="custom-link"
@@ -175,7 +175,7 @@ const Projects = () => {
                     rel="noopener noreferrer"
                     className="custom-link"
                   >
-                    Visit the IBM Order Management Solution
+                    Visit the IBM Inventory Visibility Service
                   </a>
                 </Card.Text>
               </Card.Body>

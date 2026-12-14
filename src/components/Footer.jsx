@@ -23,7 +23,7 @@ const Footer = () => {
         <Row>
           <Col className="text-center">
             <FooterText>
-              ©️ 2023 - Brenna Clark - All rights reserved
+              ©️ {new Date().getFullYear()} - Brenna Clark - All rights reserved
             </FooterText>
           </Col>
         </Row>
