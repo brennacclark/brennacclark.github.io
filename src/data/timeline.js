@@ -114,4 +114,26 @@ export const timeline = [
       "Lead the planning, creation, and delivery of digital content for local businesses and artists. Responsibilities include developing and deploying custom websites, creating social media and marketing content, and analyzing user interactions and engagement.",
     ],
   },
+  {
+    kind: "work",
+    date: "Feb. 2024 – July 2026",
+    title: "Software Engineer",
+    subtitle: "Marstone",
+    description: [
+      "Owned front-end development of the client-facing experience: dashboard, questionnaire, account summary and account creation.",
+      "Led the migration of a multi-tenant Angular platform serving 9 enterprise clients from Angular 8 to 16, delivered in incremental releases with zero production issues.",
+      "Integrated Auth0 for authentication, built internationalization (i18n) support, and shipped instant bank-account verification with Plaid (345+ merged pull requests).",
+    ],
+  },
+  {
+    kind: "work",
+    date: "July 2026 – present",
+    title: "Software Engineer",
+    subtitle: "FusionIQ",
+    description: [
+      "Design and implement the user onboarding and account-creation experience in Angular and Ionic, including a guided multi-step questionnaire and data visualizations.",
+      "Build multi-language (i18n) support for a white-label, multi-tenant platform used by 12 enterprise clients on web, iOS and Android.",
+      "Improve account-creation accessibility toward WCAG 2.1 AA, and design an AI-assisted development workflow in Claude Code with human review at each step.",
+    ],
+  },
 ];

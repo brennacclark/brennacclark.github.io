@@ -102,7 +102,8 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 
 **Key Characteristics:**
 - Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.
-- One sans family (Roboto) throughout; friendliness comes from color and voice, not from type novelty.
+- Two families: Fraunces (a warm editorial serif) for the name, section titles and timeline titles; Roboto for everything else.
+- Warm but professional: the audience is mostly enterprise and financial software, so personality comes from the paper, the portrait and the voice, not from decoration.
 - Color carries meaning: apricot = highlight/action, sage = work, blue = education.
 - Flat surfaces that lift with a shadow on hover.
 - A gold-ringed circular logo as the hero's signature mark.
@@ -122,7 +123,11 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 
 ### Neutral
 - **Paper** (#FDF6EF, approximate): the effective page color, built from white noise texture plus the **Glow** (rgba(255, 165, 79, 0.1)) gradient. Variables: `--background-image`, `--background-gradient-end`.
-- **Ring Gold** (#FFD700): the 4px ring around the hero logo only.
+- **Ring Gold** (#FFD700): the 4px ring around the hero portrait only.
+- **Ember** (#C76A1A, `--ember`): the short 2px rules beside kickers. 3.5:1 on paper, so it is for graphics only, never text.
+- **Ink Soft** (#5B4636, `--ink-soft`): kickers, dates, organization lines and intros on paper (about 8:1).
+- **Paper Card** (#FFFBF6, `--paper-card`): timeline cards and focus-area tags.
+- **Hairline** (rgba(0, 0, 0, 0.12), `--hairline`): the timeline card outline.
 - **Ink** (#000000): body text, brand name, nav items, icons, and the glyphs inside timeline icons (7.8–12.3:1 on Sage, Blue and Apricot). Variables: `--text-color`, `--brand-text-color`, `--bio-text-color`, `--icon-color`, `--timeline-icon-glyph-color`.
 - **Muted** (#808080): hover states for links and icons, and badge text. Variables: `--hovered-link-color`, `--hovered-icon-color`, `--badge-color`.
 - **Footer Text** (#ADB5BD): footer copy and link on Surface Dark (7.4:1); the link brightens to On Dark on hover. Variables: `--footer-text-color`, `--footer-link-hover-color`.
@@ -136,23 +141,24 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 
 ## Typography
 
-**Font:** Roboto (300/400/500/700 from Google Fonts), falling back to Helvetica, Arial, sans-serif. Font Awesome 6 (Free) provides iconography.
+**Fonts:** Fraunces (variable, SOFT 30 and no WONK, via the `.display-type` class and `--font-display`) for display text, and Roboto (300/400/500/700, `--font-body`) for everything else, both from Google Fonts. Font Awesome 6 (Free) provides iconography.
 
-One family does all the work: clean, neutral, and familiar, so the warm palette and voice carry the personality.
+Fraunces brings warmth and polish at large sizes; Roboto keeps running text clean and familiar.
 
 ### Hierarchy
-- **Brand** (900 "bolder", x-large): the "Brenna Clark" wordmark in the header.
-- **Display** (500, Bootstrap h1 `calc(1.375rem + 1.5vw)`, 1.2): section titles like "My Projects" and "Contact Me".
-- **Headline** (500, Bootstrap h2/h3): the hero greeting "Hey, I'm Brenna!" and "My Journey".
-- **Title** (500, Bootstrap h4): project card titles and timeline entry titles; timeline subtitles (h5) are italic.
-- **Body Lead** (700, larger): the hero bio paragraph, centered.
+- **Brand** (Fraunces 700, x-large): the "Brenna Clark" wordmark in the header.
+- **Hero** (Fraunces 600, `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, 1.05): "Hey, I'm Brenna!", the page's h1.
+- **Kicker** (Roboto 500, 0.875rem, uppercase, 0.08em tracking, Ink Soft): the small line above each title, with a short Ember rule.
+- **Section title** (Fraunces 600, `clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)`, 1.05): h2 section titles like "My Journey" and "My Projects".
+- **Card title** (Fraunces 600, 1.3rem): timeline stop titles (h3). Project card titles are h3 at Bootstrap h4 size in Roboto.
+- **Body Lead** (400, 1.125rem, 1.65): the hero bio and About intro.
 - **Body** (400, 1rem, 1.5): all running text; section intros are centered at `larger` size.
 
 ## Layout
 
 - **Structure:** a single scrolling page with Home, About, Projects and Contact sections linked by smooth scrolling (react-scroll) from a fixed header.
 - **Container:** Bootstrap `.container` capped at 1140px. Text-heavy blocks are centered (`col-md-10 offset-md-1`, or 15vw side padding for the bio).
-- **Hero:** two columns (text, then logo) with `space-around`, padded `15vh 15vw 5vh`. Stacks vertically at ≤768px, where the logo grows to 80vw.
+- **Hero:** two columns (text, then portrait) in a 1140px grid, about 1.1 : 0.9. Stacks below 860px, portrait first.
 - **Projects:** a two-up card grid (`md=5` columns, centered) that stacks on small screens; cards are equal height.
 - **Rhythm:** sections are separated by a decorative `spacer.svg` divider at 50% scale; inside sections, spacing uses viewport units (`10vh`, `4vh`) and small fixed steps (5/10/20px).
 - **Breakpoints:** 768px (custom hero stack) and Bootstrap `lg` 992px (nav collapses to a hamburger below it).
@@ -166,22 +172,26 @@ Flat at rest; depth appears only as hover feedback.
 
 The header has `box-shadow: none` and shares the page's paper texture, so it reads as part of the page rather than a bar floating above it.
 
-**The Lift-on-Touch Rule.** No resting shadows. A shadow means "this responds to you" and appears only on hover of interactive surfaces.
+**The Lift-on-Touch Rule.** No resting shadows. A shadow means "this responds to you" and appears only on hover of interactive surfaces (buttons, project cards). Timeline cards are not interactive, so they never lift.
 
 ## Shapes
 
 - Cards keep Bootstrap's default gently rounded corners (~6px).
 - Circles are reserved for identity and milestones: the gold-ringed hero logo and the timeline icons.
 - Badges are small pills (Bootstrap `bg-light` with muted text).
-- No other borders; the gold ring (4px solid) is the only decorative stroke.
+- Pills (999px) for buttons (2px Ink outline), filter chips (1px, 30% black) and focus-area tags (1px, 20% black).
+- Timeline cards use 0.75rem corners, a Hairline outline and a 4px top bar in the kind color; timeline markers are circles with a Paper ring.
 
 ## Components
 
 ### Navigation
 Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its background, the bold "Brenna Clark" wordmark on the left and About / Projects / Contact links on the right in Ink with no underline. It collapses to a black hamburger (Font Awesome `fa-bars`) below 992px and closes when a link is chosen.
 
+### Section Headings
+`SectionHeading` gives every section the same opening: an uppercase Ink Soft kicker between two short Ember rules ("About", "Experience", "Selected work", "Contact"), a Fraunces title, and an optional Ink Soft intro line. Centered, max 42rem wide.
+
 ### Buttons
-Plain and functional. The hero's calls to action ("My story", "Resume") are native `<button>`s (`.buttonStyle` in `Home.css`), fixed 120×40px: a thin rgba(0, 0, 0, 0.12) outline, 4px corners, uppercase Ink text at 0.875rem/500, a light tint on hover, and a 2px Ink focus ring. Each scrolls to its section.
+Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me"): transparent with an Ink outline. **Sun** (on dark surfaces): Apricot fill with Ink text. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. They are native `<button>`s that scroll to their section.
 
 ### Project Cards
 Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot centered title, a 25vh cover image (`object-fit: cover`), light pill badges for tech/skills, and one apricot link to the live work, repo or file. Links turn Muted and underline on hover; the whole card lifts with the hover shadow.
@@ -190,13 +200,15 @@ Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot cente
 Small light pills (`bg="light"`) with Muted text naming the tech or status ("React", "Figma", "Coming Soon!").
 
 ### Career Timeline (Signature Component)
-The "My Journey" story. A vertical alternating timeline (react-vertical-timeline-component) where each entry has a date, an h4 title, an italic h5 organization line, and a short paragraph. Circular icons are color-coded: Sage = work, Blue = education/certification, Apricot = award or milestone, each with a centered Ink Font Awesome glyph (1.125rem, 1.75rem from 1170px) and a visually hidden "Work" / "Education" / "Award" label. Kinds are defined once in `timelineKind` in `CareerTimeline.jsx`; entries spread `{...timelineKind.work}` instead of inline styles. Entries animate in on scroll, except under `prefers-reduced-motion`, where they show immediately.
+"My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.
+
+Filter chips above the timeline (Everything, Work, Education, Awards, each with a dot in its kind color) use `aria-pressed`, and a polite live region announces how many stops are showing. The timeline always ends with "What's next": a Surface Dark card with an Apricot title and a Sun "Get in touch" button to Contact. Stops fade up as they scroll into view, except under `prefers-reduced-motion`. Entries live in `src/data/timeline.js`.
 
 ### Contact Links
 Large (48px) black Font Awesome icons for Email, LinkedIn and GitHub, each with a `title`, turning Muted on hover. Below them, an underlined Ink "View my resume" link opens the PDF in a new tab, next to a 48px download icon.
 
-### Hero Logo
-The signature mark: `BrennaLogo.png` layered over a 4px Ring Gold circle, both sized in viewport units (35–40vw, 80vw on mobile) and centered.
+### Hero
+Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Fraunces h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags ("Angular & TypeScript", "Enterprise platforms", "Accessibility", "UX design", "AI-assisted development") are small Paper Card pills. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
 
 ### Footer
 A dark band with three centered lines in small Footer Text (0.875rem): copyright, the "Created with 💡 Curiosity, 💜 Love, 🌟 Magic, and ☕ Tea" line, and an underlined link to the site's source. Decorative emoji are `aria-hidden` so screen readers hear the words only.
@@ -216,4 +228,6 @@ A dark band with three centered lines in small Footer Text (0.875rem): copyright
 - **Don't** use Muted (#808080) for small text: it is 3.9:1 on Surface Dark and 3.7:1 on paper, both under AA. Use Footer Text (#ADB5BD) on dark; on paper, use Ink. Today's link and icon hover states still use Muted.
 - **Don't** size text in viewport units (`vh`/`vw`); use rem so text follows zoom.
 - **Don't** add resting drop shadows or glossy effects; the studio is flat and matte.
-- **Don't** introduce a second typeface without a deliberate typography decision; Roboto is the whole system today.
+- **Don't** add a third typeface; Fraunces is for display text only and Roboto does the rest.
+- **Don't** set Ember text: it is for small graphic rules only.
+- **Don't** add whimsical decoration (doodles, tilted stickers, spinning elements); keep it warm but professional.

@@ -1,17 +1,16 @@
 
+import SectionHeading from "../components/SectionHeading";
+
 const RESUME_PDF = "/BrennaClark_Resume_2026.pdf";
 
 const Contact = () => {
   return (
     <div className="main-content">
-      {/* Hero Container */}
-      <div
-        className="heroContainer text-center"
-        style={{ marginBottom: "-5vh" }}
-      >
-        <h1>Contact Me</h1>
-        <p>Let&apos;s get in touch.</p>
-      </div>
+      <SectionHeading
+        kicker="Contact"
+        title="Contact Me"
+        intro="Let's get in touch."
+      />
 
       {/* Body Container */}
       <div

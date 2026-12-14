@@ -15,47 +15,26 @@ function App() {
   return (
     <div className="App">
       <Header />
-      <div className="content-wrapper">
+      <main className="content-wrapper">
         <Element name="home">
           <Home />
         </Element>
-        <img
-          src={"/spacer.svg"}
-          alt="Breaker"
-          style={{
-            width: "100%",
-            transform: "scale(0.5)",
-          }}
-        />
+        <img src="/spacer.svg" alt="" className="section-divider" />
         <Element name="about">
           <About />
         </Element>
 
-        <img
-          src={"/spacer.svg"}
-          alt="Breaker"
-          style={{
-            width: "100%",
-            transform: "scale(0.5)",
-          }}
-        />
+        <img src="/spacer.svg" alt="" className="section-divider" />
         <Element name="projects">
           <Projects />
         </Element>
 
-        <img
-          src={"/spacer.svg"}
-          alt="Breaker"
-          style={{
-            width: "100%",
-            transform: "scale(0.5)",
-          }}
-        />
+        <img src="/spacer.svg" alt="" className="section-divider" />
         
         <Element name="contact">
           <Contact />
         </Element>
-      </div>
+      </main>
       <Footer />
     </div>
   );

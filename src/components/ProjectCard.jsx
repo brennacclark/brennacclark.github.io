@@ -4,7 +4,7 @@ import { Card, Badge } from "react-bootstrap";
 const ProjectCard = ({ title, image, imageAlt, tags, link }) => (
   <Card bg="dark" className="project-card text-white">
     <Card.Header style={{ color: "#FFB778", textAlign: "center" }}>
-      <h4>{title}</h4>
+      <h3 className="h4">{title}</h3>
     </Card.Header>
     <Card.Img variant="top" src={image} alt={imageAlt} />
     <Card.Body className="text-center">

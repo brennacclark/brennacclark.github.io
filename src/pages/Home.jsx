@@ -1,48 +1,35 @@
 import { scroller } from "react-scroll";
 import "../components/styles/Home.css";
 
-const scrollTo = (section) => () => scroller.scrollTo(section, { smooth: true });
+const focusAreas = [
+  "Angular & TypeScript",
+  "Enterprise platforms",
+  "Accessibility",
+  "UX design",
+  "AI-assisted development",
+];
+
+const scrollTo = (section) => () =>
+  scroller.scrollTo(section, { smooth: true });
 
 const Home = () => {
   return (
-    <main className="main-content">
-      <div className="heroContainerStyle">
-        <div className="textSectionStyle">
-          <div>
-            <h2>Hey, I&apos;m Brenna!</h2>
-          </div>
-          <div>
-            <p>All Things Tech</p>
-          </div>
-          <div className="buttonContainerStyle">
-            <button
-              type="button"
-              className="buttonStyle"
-              onClick={scrollTo("about")}
-            >
-              My story
-            </button>
-            <button
-              type="button"
-              className="buttonStyle"
-              onClick={scrollTo("contact")}
-            >
-              Resume
-            </button>
-          </div>
-        </div>
-        <div className="imageContainerStyle">
-          <div className="profileImageStyle"></div>
-          <div className="profileCircleStyle"></div>
-        </div>
-      </div>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero__text">
+        <p className="hero__kicker">Front-end software engineer</p>
+        <h1 id="hero-title" className="hero__title display-type">
+          Hey, I&apos;m Brenna!
+        </h1>
 
-      {/* Hero Container */}
-      <div
-        className="home-bio"
-        style={{ textAlign: "center", padding: "0vh 15vw" }}
-      >
-        <p>
+        <ul className="hero__tags" aria-label="Focus areas">
+          {focusAreas.map((area) => (
+            <li key={area} className="tag">
+              {area}
+            </li>
+          ))}
+        </ul>
+
+        <p className="hero__bio">
           I am a User Experience Designer and Developer with a passion for
           creating solutions that are both enjoyable and intuitive. With a
           diverse mix of UX design, technical execution, and AV technology
@@ -51,8 +38,36 @@ const Home = () => {
           execution to maintenance, ensuring that all components and elements
           seamlessly blend with user interactions and perform optimally.
         </p>
+
+        <div className="hero__actions">
+          <button
+            type="button"
+            className="pill-button pill-button--primary"
+            onClick={scrollTo("contact")}
+          >
+            Get in touch
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            className="pill-button pill-button--ghost"
+            onClick={scrollTo("about")}
+          >
+            About me
+          </button>
+        </div>
       </div>
-    </main>
+
+      <div className="hero__portrait">
+        <div className="hero__glow" aria-hidden="true"></div>
+        <div className="hero__ring" aria-hidden="true"></div>
+        <img
+          className="hero__image"
+          src="/BrennaLogo.png"
+          alt="Illustrated portrait of Brenna"
+        />
+      </div>
+    </section>
   );
 };
 

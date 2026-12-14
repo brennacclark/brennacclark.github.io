@@ -1,123 +1,217 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1140px;
+  min-height: min(100svh, 58rem);
+  margin: 0 auto;
+  padding: 7rem 1.5rem 3rem;
+  color: var(--text-color);
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hero__kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: var(--ember);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+/* Focus-area tags */
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+  background: var(--paper-card);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hero__bio {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* ---------- Pill buttons (hero and timeline) ---------- */
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--text-color);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-button--primary {
+  background: var(--surface-dark);
+  border-color: var(--surface-dark);
+  color: var(--paper);
+}
+
+.pill-button--primary i,
+.pill-button--primary i:hover {
+  color: var(--apricot);
+}
+
+.pill-button--ghost {
+  background: transparent;
+  color: var(--text-color);
+}
+
+.pill-button--sun {
+  background: var(--apricot);
+  border-color: var(--apricot);
+  color: var(--text-color);
+}
+
+.pill-button--sun i,
+.pill-button--sun i:hover {
+  color: var(--text-color);
+}
+
+.pill-button:hover {
+  box-shadow: 0 8px 16px 0 var(--box-shadow-color);
+}
+
+.pill-button:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* On dark surfaces the focus ring has to be light */
+.pill-button--sun:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ---------- Portrait ---------- */
+
+.hero__portrait {
+  position: relative;
+  justify-self: center;
+  width: min(30rem, 100%);
+  aspect-ratio: 1 / 1;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 183, 120, 0.4) 0%,
+    rgba(255, 183, 120, 0.15) 45%,
+    rgba(255, 183, 120, 0) 70%
+  );
+}
+
+.hero__ring {
+  position: absolute;
+  inset: 12%;
+  border: 4px solid var(--ring-gold);
+  border-radius: 50%;
+}
+
+/* The portrait is a little bigger than the ring, so the hair spills over */
+.hero__image {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* ---------- Motion (only when the visitor hasn't asked for less) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-button {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .pill-button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Small screens: portrait on top, everything centered ---------- */
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    min-height: 0;
+    padding-top: 5.5rem;
+    text-align: center;
+  }
+
+  .hero__portrait {
+    order: -1;
+    width: min(20rem, 80vw);
+  }
+
+  .hero__tags,
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__bio {
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Contact section (unchanged) ---------- */
+
 .contactBody {
   padding: 10px;
   margin: 0 10vw;
 }
 
-.heroContainerStyle {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  color: white;
-  text-align: center;
-  position: relative;
-  padding: 15vh 15vw 5vh 15vw;
-}
-
-.imageContainerStyle {
-  position: relative;
-  width: 35vw;  /* Updated from 400px to 35vw */
-  aspect-ratio: 1 / 1;
-  box-sizing: border-box;  
-}
-
-.profileImageStyle {
-  width: 40vw;  /* Reduced from 30vw */
-  aspect-ratio: 1 / 1;
-  background-image: url('/BrennaLogo.png');
-  background-size:contain;
-  background-position: center;
-  position: absolute;
-  top: 50%;  
-  left: 50%;  
-  transform: translate(-50%, -50%);  
-  z-index: 2;
-  padding: 1vw;
-  box-sizing: border-box;  
-}
-
-.profileCircleStyle {
-  width: 35vw;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background-size: cover;
-  background-position: center;
-  border: 4px solid #FFD700;
-  position: absolute;
-  top: 50%;  
-  left: 50%;  
-  transform: translate(-50%, -50%);  
-  z-index: 1;
-  box-sizing: border-box;  
-}
-
-
-.textSectionStyle {
-  display: flex;
-  flex-direction: column;
-  height: 50%;
-  padding: 0 20px;
-  color: black;
-}
-
-/* Hero call-to-action buttons: thin outline, flat at rest, light tint on hover */
-.buttonStyle {
-  margin: 0 8px;
-  width: 120px;
-  height: 40px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-color);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.buttonStyle:hover {
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
-.buttonStyle:focus-visible {
-  outline: 2px solid var(--text-color);
-  outline-offset: 2px;
-}
-
-/* Updated .buttonContainerStyle */
-.buttonContainerStyle {
-  margin: 10px;
-  padding: 10px;
-  display: flex;
-  justify-content: space-between;
-}
-
-
+/* Legacy global: Bootstrap's .text-center also gets extra top padding and a
+   larger size across the site. Kept as-is so other sections don't shift. */
 .text-center {
   padding-top: 4vh;
   font-size: larger;
-}
-
-
-/* Media Query for smaller screens */
-@media screen and (max-width: 768px) {
-  .heroContainerStyle {
-    flex-direction: column;
-  }
-
-  .imageContainerStyle {
-    width: 80vw;
-  }
-
-  .profileImageStyle {
-    width: 80vw;
-  }
-
-  .profileCircleStyle {
-    width: 80vw;
-  }
-
-  .textSectionStyle {
-    height: auto; /* Reset the height to auto so it adjusts based on the content */
-  }
 }

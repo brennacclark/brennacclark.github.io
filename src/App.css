@@ -19,13 +19,34 @@
   --badge-color: gray;
   --icon-color: black;
   --hovered-icon-color: gray;
+
+  /* Sunlit Studio palette */
+  --paper: #fdf6ef;
+  --paper-card: #fffbf6;
+  --ink-soft: #5b4636;
+  --apricot: #ffb778;
+  --ember: #c76a1a;
+  --ring-gold: #ffd700;
+  --surface-dark: #212529;
+  --hairline: rgba(0, 0, 0, 0.12);
+
+  /* Type */
+  --font-body: Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Fraunces, Georgia, "Times New Roman", serif;
+}
+
+/* Display type: Fraunces with its soft, slightly wonky shapes turned on */
+.display-type {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  letter-spacing: -0.015em;
 }
 
 /* About.css */
 html,
 body {
   width: 100%;
-  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
     var(--background-image);
 }
@@ -44,8 +65,10 @@ body > div {
 }
 
 .brand-text {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 30, "WONK" 0;
   font-size: x-large;
-  font-weight: bolder;
+  font-weight: 700;
   text-decoration: none;
   color: var(--brand-text-color);
 }
@@ -183,4 +206,21 @@ i:hover {
 
 .resume-link:hover {
   text-decoration-thickness: 2px;
+}
+
+/* Hand-drawn divider between sections (decorative) */
+.section-divider {
+  display: block;
+  width: 100%;
+  margin-top: 2rem;
+  transform: scale(0.5);
+}
+
+/* About intro paragraphs */
+.about-intro {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-align: center;
 }
