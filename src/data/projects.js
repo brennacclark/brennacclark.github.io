@@ -1,6 +1,19 @@
 // Project cards, rendered in this order by Projects.
 export const projects = [
   {
+    title: "Marstone",
+    image: "/marstone_desktop.avif",
+    imageMobile: "/marstone_mobile.avif",
+    imageAlt:
+      "Marstone account dashboard showing an overall balance and goal-based account cards",
+    imagePosition: "center top",
+    tags: ["Angular", "Auth0", "Plaid", "i18n"],
+    link: {
+      href: "https://www.marstone.com",
+      label: "Visit Marstone",
+    },
+  },
+  {
     title: "Pokédex",
     image: "/Pokedex_Crop.gif",
     imageAlt: "Pokedex Website",

@@ -1,12 +1,32 @@
 import { Fragment } from "react";
 import { Card, Badge } from "react-bootstrap";
 
-const ProjectCard = ({ title, image, imageAlt, tags, link }) => (
+// imageMobile (optional) replaces the image on small screens.
+// imagePosition (optional) sets which part of a tall image the crop keeps.
+const ProjectCard = ({
+  title,
+  image,
+  imageMobile,
+  imageAlt,
+  imagePosition,
+  tags,
+  link,
+}) => (
   <Card bg="dark" className="project-card text-white">
     <Card.Header style={{ color: "#FFB778", textAlign: "center" }}>
       <h3 className="h4">{title}</h3>
     </Card.Header>
-    <Card.Img variant="top" src={image} alt={imageAlt} />
+    <picture>
+      {imageMobile && (
+        <source media="(max-width: 767px)" srcSet={imageMobile} />
+      )}
+      <img
+        className="card-img-top"
+        src={image}
+        alt={imageAlt}
+        style={imagePosition && { objectPosition: imagePosition }}
+      />
+    </picture>
     <Card.Body className="text-center">
       <Card.Text>
         {tags.map((tag, i) => (
