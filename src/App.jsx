@@ -11,16 +11,9 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
-import ReactGA from "react-ga";
 
+// Google Analytics is loaded by the gtag script in index.html.
 function App() {
-  // useEffect(() => {
-  //   // Initialize Google Analytics
-  //   ReactGA.initialize("G-W2V2DMTCDL");
-  //   // To report page view
-  //   ReactGA.pageview(window.location.pathname + window.location.search);
-  // }, []);
-
   return (
     <div className="App">
       <Header />
