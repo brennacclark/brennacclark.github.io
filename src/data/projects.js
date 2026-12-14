@@ -1,6 +1,17 @@
 // Project cards, rendered in this order by Projects.
 export const projects = [
   {
+    title: "FusionIQ",
+    image: "/fusion_desktop.png",
+    imageAlt: "IQVESTOR sign-in screen with username and password fields",
+    imagePosition: "center 25%",
+    tags: ["Angular", "Ionic", "i18n", "Accessibility"],
+    link: {
+      href: "https://fusioniq.io",
+      label: "Visit FusionIQ",
+    },
+  },
+  {
     title: "Marstone",
     image: "/marstone_desktop.avif",
     imageMobile: "/marstone_mobile.avif",

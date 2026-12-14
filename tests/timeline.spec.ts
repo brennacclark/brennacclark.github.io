@@ -16,7 +16,7 @@ test('timeline filters stops by kind', async ({ page }) => {
   await expect(stops).toHaveCount(3);
   await expect(page.getByRole('heading', { name: 'Google UX Design Certificate' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Software Engineer', exact: true })).toHaveCount(0);
-  await expect(page.getByText('FusionIQ')).toHaveCount(0);
+  await expect(page.locator('.journey').getByText('FusionIQ')).toHaveCount(0);
   await expect(page.getByText('Showing 2 stops')).toBeAttached();
 
   await filters.getByRole('button', { name: 'Awards' }).click();
