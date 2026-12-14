@@ -52,53 +52,55 @@ export const timeline = [
   {
     kind: "education",
     date: "Sep. 2011 – May 2015",
-    title: "Bachelor of Science in Computer Science",
+    title: "B.S. Computer Science",
     subtitle: "Endicott College, Beverly, MA",
     description: [
-      "Minors in Applied Mathematics and Communications",
-      "Concentration in Interactive Technologies",
-      "Vice President of the Computer Science Club and participated in other activities such as Lighthouse Leadership Society Retreat and Sailbot Competition",
+      "Concentration in Interactive Technology",
+      "Minor in Communications",
     ],
   },
   {
     kind: "work",
-    date: "2015-2022",
-    title: "Software Engineer",
+    date: "June 2015 – May 2022",
+    title: "Software Developer",
     subtitle: "IBM Order Management, Littleton, MA",
     description: [
-      "Exhibited excellence in software engineering, led automation initiative, improved database efficiency for OMS, reduced resources for wiki storage, and installed and tested OMS Add-on – Call Center Application and IBM Store Engagement.",
+      "Designed and executed test plans for quarterly Agile releases and improved multi-stream merge testing.",
+      "Validated database performance for the platform's migration to PostgreSQL.",
+      "Authored public documentation for containerized deployments and built a GitHub wiki that became the team's primary technical reference, cutting onboarding time by 50%.",
     ],
   },
   {
     kind: "award",
     date: "2021",
     title: "Outstanding Technical Achievement Award",
-    subtitle: "IBM, Littleton, MA",
+    subtitle: "IBM",
     description: [
-      "Led the test planning and execution to merge multiple version development streams into one central stream, resulting in streamlined operations, enhanced team cohesion, and improved quality control measures.",
+      "Recognized for designing and executing test plans for quarterly Agile releases and improving multi-stream merge testing.",
     ],
   },
   {
     kind: "work",
-    date: "2022-2023",
-    title: "Software Test Engineer",
-    subtitle: "IBM Inventory Visibility Service, Littleton, MA",
+    date: "May 2022 – May 2023",
+    title: "Software Quality Engineer",
+    subtitle: "IBM Inventory Service, Littleton, MA",
     description: [
-      "Technical strategist in charge of planning and executing functional and regression testing. Positively contributed to customer experience. Utilized PagerDuty and New Relic for live production monitoring.",
+      "Executed functional and regression testing for a cloud-based omnichannel inventory product, identifying and resolving usability and accessibility defects before release.",
+      "Monitored production systems with PagerDuty and New Relic, triaging alerts and responding to incidents on the on-call rotation.",
     ],
   },
   {
     kind: "education",
     date: "Certified October 2023",
     title: "Google UX Design Certificate",
-    subtitle: "Google",
+    subtitle: "Coursera",
     description: [
       "Learned the foundations of UX design, including empathizing with users, building wireframes and prototypes, and conducting research to test designs. Developed personas, user stories, and user journey maps. Conducted usability studies and completed several projects.",
     ],
   },
   {
     kind: "work",
-    date: "2023-present",
+    date: "2023 – Feb. 2024",
     title: "AV Technician",
     subtitle: "Independent Contractor",
     description: [
@@ -107,11 +109,11 @@ export const timeline = [
   },
   {
     kind: "work",
-    date: "2024-present",
+    date: "2024 – Feb. 2024",
     title: "Digital Content Coordinator",
     subtitle: "Independent Contractor",
     description: [
-      "Lead the planning, creation, and delivery of digital content for local businesses and artists. Responsibilities include developing and deploying custom websites, creating social media and marketing content, and analyzing user interactions and engagement.",
+      "Led the planning, creation, and delivery of digital content for local businesses and artists. Responsibilities included developing and deploying custom websites, creating social media and marketing content, and analyzing user interactions and engagement.",
     ],
   },
   {

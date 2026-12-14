@@ -30,13 +30,13 @@ const Home = () => {
         </ul>
 
         <p className="hero__bio">
-          I am a User Experience Designer and Developer with a passion for
-          creating solutions that are both enjoyable and intuitive. With a
-          diverse mix of UX design, technical execution, and AV technology
-          expertise, I bring over 8 years of experience to the table. I am
-          comfortable at any point in the software lifecycle, from design to
-          execution to maintenance, ensuring that all components and elements
-          seamlessly blend with user interactions and perform optimally.
+          I&apos;m a front-end software engineer with 11 years of software
+          experience, specializing in Angular and TypeScript for multi-tenant
+          web and mobile applications. I&apos;m experienced in framework
+          migrations, internationalization, accessibility and AI-assisted
+          development with Claude Code. My background includes eight years at
+          IBM in software development, quality engineering and technical
+          documentation.
         </p>
 
         <div className="hero__actions">
