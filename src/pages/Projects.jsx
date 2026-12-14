@@ -1,4 +1,3 @@
-import React from "react";
 import { Container, Row, Col, Card, Badge } from "react-bootstrap";
 import "../App.css";
 
@@ -7,7 +6,7 @@ const Projects = () => {
     <div className="main-content">
       <div className="heroContainer text-center">
         <h1>My Projects</h1>
-        <p>Discover the work I'm proud of</p>
+        <p>Discover the work I&apos;m proud of</p>
       </div>
       <Container className="my-5 ">
         <Row className="justify-content-center">

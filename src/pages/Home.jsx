@@ -1,4 +1,3 @@
-import React from "react";
 import ToggleButton from "@mui/material/ToggleButton";
 import "../components/styles/Home.css"; // Importing the CSS file
 import { Link } from "react-scroll";
@@ -9,7 +8,7 @@ const Home = () => {
       <div className="heroContainerStyle">
         <div className="textSectionStyle">
           <div>
-            <h2>Hey, I'm Brenna!</h2>
+            <h2>Hey, I&apos;m Brenna!</h2>
           </div>
           <div>
             <p>All Things Tech</p>
