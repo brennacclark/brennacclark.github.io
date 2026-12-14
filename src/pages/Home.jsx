@@ -1,6 +1,7 @@
-import ToggleButton from "@mui/material/ToggleButton";
-import "../components/styles/Home.css"; // Importing the CSS file
-import { Link } from "react-scroll";
+import { scroller } from "react-scroll";
+import "../components/styles/Home.css";
+
+const scrollTo = (section) => () => scroller.scrollTo(section, { smooth: true });
 
 const Home = () => {
   return (
@@ -14,26 +15,20 @@ const Home = () => {
             <p>All Things Tech</p>
           </div>
           <div className="buttonContainerStyle">
-            <Link to="about" spy={true} smooth={true}>
-              <ToggleButton
-                variant="secondary"
-                color="primary"
-                className="buttonStyle"
-                value="story"
-              >
-                My story
-              </ToggleButton>
-            </Link>
-            <Link to="contact" spy={true} smooth={true}>
-              <ToggleButton
-                variant="secondary"
-                color="primary"
-                className="buttonStyle"
-                value="resume"
-              >
-                Resume
-              </ToggleButton>
-            </Link>
+            <button
+              type="button"
+              className="buttonStyle"
+              onClick={scrollTo("about")}
+            >
+              My story
+            </button>
+            <button
+              type="button"
+              className="buttonStyle"
+              onClick={scrollTo("contact")}
+            >
+              Resume
+            </button>
           </div>
         </div>
         <div className="imageContainerStyle">

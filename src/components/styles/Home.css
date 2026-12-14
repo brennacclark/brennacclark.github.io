@@ -59,10 +59,29 @@
   color: black;
 }
 
+/* Hero call-to-action buttons: thin outline, flat at rest, light tint on hover */
 .buttonStyle {
   margin: 0 8px;
-  width: 120px;  /* or any width you prefer */
-  height: 40px; /* or any height you prefer */
+  width: 120px;
+  height: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.buttonStyle:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.buttonStyle:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
 }
 
 /* Updated .buttonContainerStyle */

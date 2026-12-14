@@ -1,4 +1,3 @@
-import "font-awesome/css/font-awesome.min.css";
 
 const RESUME_PDF = "/BrennaClark_Resume_2026.pdf";
 
@@ -39,7 +38,7 @@ const Contact = () => {
             {/* Email */}
             <a href="mailto:brennacclark@gmail.com" title="Email" aria-label="Email">
               <i
-                className="fa fa-envelope"
+                className="fa-solid fa-envelope"
                 style={{ fontSize: "48px", margin: "0 15px" }}
               ></i>
             </a>
@@ -54,7 +53,7 @@ const Contact = () => {
               aria-label="LinkedIn"
             >
               <i
-                className="fa fa-linkedin"
+                className="fa-brands fa-linkedin-in"
                 style={{ fontSize: "48px", margin: "0 15px" }}
               ></i>
             </a>
@@ -69,7 +68,7 @@ const Contact = () => {
               aria-label="GitHub"
             >
               <i
-                className="fa fa-github"
+                className="fa-brands fa-github"
                 style={{ fontSize: "48px", margin: "0 15px" }}
               ></i>
             </a>
@@ -90,14 +89,13 @@ const Contact = () => {
           href={RESUME_PDF}
           target="_blank"
           rel="noopener noreferrer"
-          className="custom-link"
-          style={{ fontSize: "1.25rem" }}
+          className="resume-link"
         >
           View my resume
         </a>
         <a href={RESUME_PDF} download aria-label="Download resume PDF">
           <i
-            className="fa fa-download"
+            className="fa-solid fa-download"
             style={{ fontSize: "48px", margin: "0 15px" }}
           ></i>
         </a>

@@ -136,7 +136,7 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 
 ## Typography
 
-**Font:** Roboto (300/400/500/700 from Google Fonts), falling back to Helvetica, Arial, sans-serif. Material Icons and Font Awesome provide iconography.
+**Font:** Roboto (300/400/500/700 from Google Fonts), falling back to Helvetica, Arial, sans-serif. Font Awesome 6 (Free) provides iconography.
 
 One family does all the work: clean, neutral, and familiar, so the warm palette and voice carry the personality.
 
@@ -180,8 +180,8 @@ The header has `box-shadow: none` and shares the page's paper texture, so it rea
 ### Navigation
 Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its background, the bold "Brenna Clark" wordmark on the left and About / Projects / Contact links on the right in Ink with no underline. It collapses to a black hamburger (Font Awesome `fa-bars`) below 992px and closes when a link is chosen.
 
-### Buttons (Toggle Buttons)
-Plain and functional. MUI `ToggleButton`s are used both as the hero's calls to action ("My story", "Resume", fixed 120×40px) and as the résumé switcher on Contact (Software Developer / UX Designer, an exclusive `ToggleButtonGroup`). They keep MUI defaults: thin grey outline, selected state tinted.
+### Buttons
+Plain and functional. The hero's calls to action ("My story", "Resume") are native `<button>`s (`.buttonStyle` in `Home.css`), fixed 120×40px: a thin rgba(0, 0, 0, 0.12) outline, 4px corners, uppercase Ink text at 0.875rem/500, a light tint on hover, and a 2px Ink focus ring. Each scrolls to its section.
 
 ### Project Cards
 Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot centered title, a 25vh cover image (`object-fit: cover`), light pill badges for tech/skills, and one apricot link to the live work, repo or file. Links turn Muted and underline on hover; the whole card lifts with the hover shadow.
@@ -193,7 +193,7 @@ Small light pills (`bg="light"`) with Muted text naming the tech or status ("Rea
 The "My Journey" story. A vertical alternating timeline (react-vertical-timeline-component) where each entry has a date, an h4 title, an italic h5 organisation line, and a short paragraph. Circular icons are colour-coded: Sage = work, Blue = education/certification, Apricot = award or milestone, each with a centred Ink Font Awesome glyph (1.125rem, 1.75rem from 1170px) and a visually hidden "Work" / "Education" / "Award" label. Kinds are defined once in `timelineKind` in `CareerTimeline.jsx`; entries spread `{...timelineKind.work}` instead of inline styles. Entries animate in on scroll, except under `prefers-reduced-motion`, where they show immediately.
 
 ### Contact Links
-Large (48px) black Font Awesome icons for Email, LinkedIn and GitHub, each with a `title`, turning Muted on hover. A 48px download icon sits next to the résumé toggle, above a full-width SVG preview of the chosen résumé.
+Large (48px) black Font Awesome icons for Email, LinkedIn and GitHub, each with a `title`, turning Muted on hover. Below them, an underlined Ink "View my resume" link opens the PDF in a new tab, next to a 48px download icon.
 
 ### Hero Logo
 The signature mark: `BrennaLogo.png` layered over a 4px Ring Gold circle, both sized in viewport units (35–40vw, 80vw on mobile) and centered.

@@ -3,7 +3,6 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import "font-awesome/css/font-awesome.min.css";
 import { timeline } from "../data/timeline";
 
 // Each entry kind has one color and glyph (see DESIGN.md, "The Meaningful
@@ -13,7 +12,7 @@ const makeKind = (label, glyph, colorVar) => ({
   iconStyle: { background: `var(${colorVar})` },
   icon: (
     <span className="timeline-icon">
-      <i className={`fa fa-${glyph}`} aria-hidden="true"></i>
+      <i className={`fa-solid fa-${glyph}`} aria-hidden="true"></i>
       <span className="visually-hidden">{label}</span>
     </span>
   ),

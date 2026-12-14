@@ -1,8 +1,7 @@
 // src/App.jsx
-import "mdb-react-ui-kit/dist/css/mdb.min.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { Element } from "react-scroll";
 import Header from "./components/Header";
 import Footer from "./components/Footer";

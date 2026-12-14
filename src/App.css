@@ -25,6 +25,7 @@
 html,
 body {
   width: 100%;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
   background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
     var(--background-image);
 }
@@ -132,4 +133,54 @@ i {
 
 i:hover {
   color: var(--hovered-icon-color);
+}
+
+/* Footer (background comes from Bootstrap's bg-dark) */
+.site-footer {
+  width: 100%;
+  z-index: 1030;
+}
+
+/* rem (not vh) so the text follows the visitor's zoom and font-size settings */
+.footer-text {
+  font-size: 0.875rem;
+  padding: 10px;
+  color: var(--footer-text-color);
+}
+
+/* Same muted tone at rest, brightens on hover, visible focus ring for
+   keyboard visitors */
+.footer-link {
+  color: var(--footer-text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-link:hover {
+  color: var(--footer-link-hover-color);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--footer-link-hover-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Mobile menu button: borderless, like the rest of the header. Bootstrap's
+   focus ring stays for keyboard visitors. */
+.navbar-toggler {
+  border: none;
+}
+
+/* Resume link on the paper background: Ink, not Apricot (see DESIGN.md,
+   "The Apricot-on-Dark Rule") */
+.resume-link {
+  font-size: 1.25rem;
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.resume-link:hover {
+  text-decoration-thickness: 2px;
 }

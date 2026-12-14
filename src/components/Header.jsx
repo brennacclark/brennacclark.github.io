@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Navbar, Container, Nav } from "react-bootstrap";
 import { Link } from "react-scroll";
-import "font-awesome/css/font-awesome.min.css";
 
 const Header = () => {
   const [expanded, setExpanded] = useState(false);
@@ -40,7 +39,7 @@ const Header = () => {
           </Link>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav">
-          <i className="fa fa-bars" style={{ color: "black" }}></i>
+          <i className="fa-solid fa-bars" style={{ color: "black" }}></i>
         </Navbar.Toggle>
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">
