@@ -1,18 +1,8 @@
-import React from "react";
 import "font-awesome/css/font-awesome.min.css";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+
+const RESUME_PDF = "/BrennaClark_Resume_2026.pdf";
 
 const Contact = () => {
-  const [resume, setResume] = React.useState("SD");
-
-  const handleResume = (event, newResume) => {
-    setResume(newResume);
-  };
-
-  const svgFileName = `/BrennaClark_${resume}_Resume_2023.svg`;
-  const pdfFileName = `/BrennaClark_${resume}_Resume_2023.pdf`;
-
   return (
     <div className="main-content">
       {/* Hero Container */}
@@ -21,7 +11,7 @@ const Contact = () => {
         style={{ marginBottom: "-5vh" }}
       >
         <h1>Contact Me</h1>
-        <p>Let's get in touch.</p>
+        <p>Let&apos;s get in touch.</p>
       </div>
 
       {/* Body Container */}
@@ -96,26 +86,16 @@ const Contact = () => {
           margin: "1vw",
         }}
       >
-        <ToggleButtonGroup
-          value={resume}
-          exclusive
-          onChange={handleResume}
-          aria-label="Basic example"
-        >
-          <ToggleButton value="SD" variant="secondary">
-            Software Developer
-          </ToggleButton>
-          <ToggleButton value="UX" variant="secondary">
-            UX Designer
-          </ToggleButton>
-        </ToggleButtonGroup>
-        {/* Download Button */}
         <a
-          href={pdfFileName}
-          download
-          aria-label="Download resume PDF"
-          style={{ marginLeft: "20px" }}
+          href={RESUME_PDF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="custom-link"
+          style={{ fontSize: "1.25rem" }}
         >
+          View my resume
+        </a>
+        <a href={RESUME_PDF} download aria-label="Download resume PDF">
           <i
             className="fa fa-download"
             style={{ fontSize: "48px", margin: "0 15px" }}
@@ -123,23 +103,6 @@ const Contact = () => {
         </a>
       </div>
 
-      {/* Resume SVG */}
-      <div
-        className="svgContainer"
-        style={{
-          position: "relative",
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "center",
-        }}
-      >
-        <img
-          src={svgFileName}
-          alt="Resume SVG"
-          className="responsive-svg"
-          style={{ maxWidth: "100%" }}
-        />
-      </div>
     </div>
   );
 };
