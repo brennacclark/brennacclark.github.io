@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T22:53:07+00:00",
+  "title": "Design System: Brenna Clark",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Apricot",
+        "canonical": "#FFB778",
+        "tonalRamp": [
+          "#3D250F",
+          "#8A4000",
+          "#C75D00",
+          "#FF7A05",
+          "#FF9A42",
+          "#FFBB80",
+          "#FFD9B8",
+          "#FAF2EB"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "#C3CB98",
+        "tonalRamp": [
+          "#2B2E1F",
+          "#545C2E",
+          "#7A8443",
+          "#9EAB59",
+          "#B6C082",
+          "#CED4AA",
+          "#E3E7D0",
+          "#F4F5F0"
+        ]
+      },
+      "accent": {
+        "role": "tertiary",
+        "displayName": "Blue",
+        "canonical": "#6BA3D6",
+        "tonalRamp": [
+          "#192733",
+          "#1E476C",
+          "#2B669C",
+          "#3B85C9",
+          "#6BA3D6",
+          "#9BC1E3",
+          "#C7DCF0",
+          "#EEF2F7"
+        ]
+      },
+      "ring-gold": {
+        "role": "neutral",
+        "displayName": "Ring Gold",
+        "canonical": "#FFD700",
+        "tonalRamp": [
+          "#3D360F",
+          "#8A7400",
+          "#C7A800",
+          "#FFD805",
+          "#FFE142",
+          "#FFEB80",
+          "#FFF4B8",
+          "#FAF7EB"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FDF6EF",
+        "tonalRamp": [
+          "#382614",
+          "#7A450F",
+          "#B16316",
+          "#E38221",
+          "#EAA157",
+          "#F1BF8E",
+          "#F7DBC0",
+          "#F8F2EC"
+        ]
+      },
+      "glow": {
+        "role": "neutral",
+        "displayName": "Glow",
+        "canonical": "rgba(255, 165, 79, 0.1)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#000000"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#808080",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#A1A1A1",
+          "#BFBFBF",
+          "#DBDBDB",
+          "#F2F2F2"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface Dark",
+        "canonical": "#212529",
+        "tonalRamp": [
+          "#242629",
+          "#3D454C",
+          "#59636E",
+          "#758290",
+          "#96A1AB",
+          "#B8BFC6",
+          "#D7DBDF",
+          "#F1F2F3"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Dark",
+        "canonical": "#FFFFFF"
+      },
+      "footer-text": {
+        "role": "neutral",
+        "displayName": "Footer Text",
+        "canonical": "#ADB5BD"
+      }
+    },
+    "typographyMeta": {
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Header wordmark only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section titles (h1)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Hero greeting and sub-section titles (h2/h3)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card and timeline entry titles (h4)."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Hero bio paragraph."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "footer": {
+        "displayName": "Footer",
+        "purpose": "Footer lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hover-lift",
+        "value": "0 8px 16px 0 rgba(0, 0, 0, 0.4)",
+        "purpose": "Project cards on hover only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "smooth-scroll",
+        "value": "react-scroll smooth (default easing)",
+        "purpose": "Nav and hero links scroll to sections."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Fixed paper-textured header with wordmark and section links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">Brenna Clark</a><div class=\"ds-nav-links\"><a href=\"#\">About</a><a href=\"#\">Projects</a><a href=\"#\">Contact</a></div></nav>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 24px;font-family:Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(0deg,transparent,rgba(255,165,79,0.1)),#FDF6EF}.ds-nav-brand{font-size:x-large;font-weight:900;color:#000;text-decoration:none}.ds-nav-links a{color:#000;text-decoration:none;margin-left:16px}.ds-nav-links a:hover{color:#808080}.ds-nav a:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Toggle Button",
+      "kind": "button",
+      "refersTo": "toggle-button",
+      "description": "MUI-style outlined toggle used for hero CTAs and the résumé switcher.",
+      "html": "<div class=\"ds-toggle-group\"><button class=\"ds-toggle ds-toggle-selected\">Software Developer</button><button class=\"ds-toggle\">UX Designer</button></div>",
+      "css": ".ds-toggle-group{display:inline-flex}.ds-toggle{font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;text-transform:uppercase;padding:11px;min-width:120px;height:40px;background:transparent;color:rgba(0,0,0,0.54);border:1px solid rgba(0,0,0,0.12);cursor:pointer}.ds-toggle+.ds-toggle{border-left:none}.ds-toggle:first-child{border-radius:4px 0 0 4px}.ds-toggle:last-child{border-radius:0 4px 4px 0}.ds-toggle:hover{background:rgba(0,0,0,0.04)}.ds-toggle:active{background:rgba(0,0,0,0.12)}.ds-toggle-selected{color:rgba(0,0,0,0.87);background:rgba(0,0,0,0.08)}.ds-toggle:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Dark framed card with apricot title, cover image, badges and one link.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card-title\">Pizza Zine</header><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><span class=\"ds-badge\">Python / RenPy</span><span class=\"ds-badge\">Interactive</span><p><a class=\"ds-card-link\" href=\"#\">Play the visual story</a></p></div></article>",
+      "css": ".ds-card{width:320px;background:#212529;color:#fff;border-radius:6px;overflow:hidden;font-family:Roboto,Helvetica,Arial,sans-serif;text-align:center;transition:box-shadow .2s}.ds-card:hover{box-shadow:0 8px 16px 0 rgba(0,0,0,0.4)}.ds-card-title{color:#FFB778;font-size:1.5rem;font-weight:500;padding:8px 16px;border-bottom:1px solid rgba(255,255,255,0.15)}.ds-card-img{height:160px;background:#444}.ds-card-body{padding:16px}.ds-badge{display:inline-block;background:#f8f9fa;color:#808080;font-size:.75em;font-weight:700;padding:.35em .65em;border-radius:.375rem;margin:0 5px 5px 0}.ds-card-link{color:#FFB778;text-decoration:none}.ds-card-link:hover{color:#808080;text-decoration:underline}.ds-card-link:focus-visible{outline:2px solid #FFB778;outline-offset:2px}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Small light pill naming a tech or status.",
+      "html": "<span class=\"ds-badge\">React</span>",
+      "css": ".ds-badge{display:inline-block;background:#f8f9fa;color:#808080;font-family:Roboto,Helvetica,Arial,sans-serif;font-size:.75em;font-weight:700;padding:.35em .65em;border-radius:.375rem}"
+    },
+    {
+      "name": "Career Timeline Entry",
+      "kind": "custom",
+      "refersTo": "timeline-icon-work",
+      "description": "Colour-coded circular icon with dated entry card (Sage work, Blue education, Apricot milestone).",
+      "html": "<div class=\"ds-tl\"><div class=\"ds-tl-icon ds-tl-work\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"#000\"><path d=\"M10 4h4a2 2 0 0 1 2 2v1h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4v1z\"/></svg><span class=\"ds-sr\">Work</span></div><div class=\"ds-tl-card\"><span class=\"ds-tl-date\">2015-2022</span><h4>Software Engineer</h4><h5>IBM Order Management, Littleton, MA</h5><p>Led automation for order management applications.</p></div></div>",
+      "css": ".ds-tl{display:flex;gap:16px;align-items:flex-start;font-family:Roboto,Helvetica,Arial,sans-serif}.ds-tl-icon{flex:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}.ds-tl-work{background:#C3CB98}.ds-tl-edu{background:#6BA3D6}.ds-tl-milestone{background:#FFB778}.ds-tl-card{background:#fff;border-radius:.25em;padding:1em;box-shadow:0 3px 0 #ddd;max-width:360px}.ds-tl-date{font-size:.85rem;color:#555}.ds-tl-card h4{margin:.25em 0;font-weight:500}.ds-tl-card h5{margin:0 0 .5em;font-style:italic;font-weight:500;font-size:1rem}.ds-tl-card p{margin:0}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+    },
+    {
+      "name": "Contact Icon Link",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Large black icon link (email, LinkedIn, GitHub) turning muted on hover.",
+      "html": "<a class=\"ds-icon-link\" href=\"#\" title=\"Email\"><svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"currentColor\"><path d=\"M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z\"/></svg></a>",
+      "css": ".ds-icon-link{color:#000;display:inline-block;margin:0 15px}.ds-icon-link:hover{color:#808080}.ds-icon-link:focus-visible{outline:2px solid #000;outline-offset:4px}"
+    },
+    {
+      "name": "Hero Logo",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Logo over a 4px Ring Gold circle.",
+      "html": "<div class=\"ds-hero-logo\"><div class=\"ds-hero-ring\"></div><span class=\"ds-hero-mark\">BC</span></div>",
+      "css": ".ds-hero-logo{position:relative;width:200px;height:200px}.ds-hero-ring{position:absolute;inset:0;border:4px solid #FFD700;border-radius:50%}.ds-hero-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Roboto,Helvetica,Arial,sans-serif;font-size:3rem;font-weight:700;color:#000}"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Dark band with three centered muted lines.",
+      "html": "<footer class=\"ds-footer\"><div>©️ 2026 - Brenna Clark - All rights reserved</div><div>Created with 💡 Curiosity, 💜 Love, 🌟 Magic, and ☕ Tea</div><div><a href=\"#\">Browse the code on GitHub 👀</a></div></footer>",
+      "css": ".ds-footer{background:#212529;color:#ADB5BD;text-align:center;font-family:Roboto,Helvetica,Arial,sans-serif;font-size:.875rem;padding:10px}.ds-footer div{padding:10px}.ds-footer a{color:#ADB5BD;text-decoration:underline;text-underline-offset:.2em}.ds-footer a:hover{color:#fff}.ds-footer a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Studio",
+    "overview": "The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say \"made by a person\", matching the first-person, playful voice in PRODUCT.md.\n\nOver that paper, colour is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.\n\nSurfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.",
+    "keyCharacteristics": [
+      "Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.",
+      "One sans family (Roboto) throughout; friendliness comes from colour and voice, not from type novelty.",
+      "Colour carries meaning: apricot = highlight/action, sage = work, blue = education.",
+      "Flat surfaces that lift with a shadow on hover.",
+      "A gold-ringed circular logo as the hero's signature mark."
+    ],
+    "rules": [
+      {
+        "name": "The Meaningful Colour Rule",
+        "body": "Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.",
+        "section": "colors"
+      },
+      {
+        "name": "The Apricot-on-Dark Rule",
+        "body": "Apricot is a light colour (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lift-on-Touch Rule",
+        "body": "No resting shadows. A shadow means \"this responds to you\" and appears only on hover of interactive surfaces.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every section on the shared paper background (`--background-image` + `--background-gradient-end`) rather than introducing new flat fills.",
+      "**Do** use CSS variables from `:root` in `src/App.css` for colour instead of hard-coded hex values in JSX.",
+      "**Do** keep the timeline colour code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.",
+      "**Do** keep shadows for hover feedback only (`0 8px 16px 0 rgba(0, 0, 0, 0.4)`).",
+      "**Do** meet WCAG 2.1 AA (required by PRODUCT.md): text at least 4.5:1, icons and UI parts at least 3:1, visible keyboard focus."
+    ],
+    "donts": [
+      "**Don't** set Apricot (#FFB778) text or icons on the paper background (1.6:1); use it only on Surface Dark.",
+      "**Don't** put white text or glyphs on Sage or Apricot (1.7:1) or Blue (2.7:1); use Ink.",
+      "**Don't** use Muted (#808080) for small text: it is 3.9:1 on Surface Dark and 3.7:1 on paper, both under AA. Use Footer Text (#ADB5BD) on dark; on paper, use Ink. Today's link and icon hover states still use Muted.",
+      "**Don't** size text in viewport units (`vh`/`vw`); use rem so text follows zoom.",
+      "**Don't** add resting drop shadows or glossy effects; the studio is flat and matte.",
+      "**Don't** introduce a second typeface without a deliberate typography decision; Roboto is the whole system today."
+    ]
+  }
+}
