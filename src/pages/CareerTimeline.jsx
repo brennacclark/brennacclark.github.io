@@ -6,21 +6,37 @@ import {
 import "react-vertical-timeline-component/style.min.css";
 import "font-awesome/css/font-awesome.min.css";
 
+// Each entry kind has one color and glyph (see DESIGN.md, "The Meaningful
+// Color Rule"). The visually hidden label gives screen readers the same
+// meaning that sighted visitors get from the color and icon.
+const makeKind = (label, glyph, colorVar) => ({
+  iconStyle: { background: `var(${colorVar})` },
+  icon: (
+    <span className="timeline-icon">
+      <i className={`fa fa-${glyph}`} aria-hidden="true"></i>
+      <span className="visually-hidden">{label}</span>
+    </span>
+  ),
+});
+
+const timelineKind = {
+  work: makeKind("Work", "briefcase", "--timeline-work-color"),
+  education: makeKind("Education", "graduation-cap", "--timeline-education-color"),
+  award: makeKind("Award", "trophy", "--timeline-award-color"),
+};
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const CareerTimeline = () => {
   return (
-    <VerticalTimeline>
+    <VerticalTimeline animate={!prefersReducedMotion()}>
       {/* Computer Science Peer Tutor */}
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="Sep. 2012 – May 2015"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">
           Computer Science Peer Tutor
@@ -38,14 +54,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="Spring 2013"
-        iconStyle={{ background: "#FFB778", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-trophy"></i>
-          </div>
-        }
+        {...timelineKind.award}
       >
         <h4 className="vertical-timeline-element-title">Sailbot Competition</h4>
         <h5 className="vertical-timeline-element-subtitle">
@@ -64,14 +73,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="May 2013 – July 2013"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">
           Publication Management Software Quality Assurance Intern
@@ -89,14 +91,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="Jan. 2014 – April 2014"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">
           CT Scan Software Quality Assurance Intern
@@ -114,14 +109,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="June 2014 – December 2014"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">
           IBM Rational ClearCase Software Development Intern
@@ -140,14 +128,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--education"
         date="Sep. 2011 – May 2015"
-        iconStyle={{ background: "#6BA3D6", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-graduation-cap"></i>
-          </div>
-        }
+        {...timelineKind.education}
       >
         <h4 className="vertical-timeline-element-title">
           Bachelor of Science in Computer Science
@@ -168,14 +149,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="2015-2022"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">Software Engineer</h4>
         <h5 className="vertical-timeline-element-subtitle">
@@ -193,14 +167,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="2021"
-        iconStyle={{ background: "#FFB778", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-trophy"></i>
-          </div>
-        }
+        {...timelineKind.award}
       >
         <h4 className="vertical-timeline-element-title">
           Outstanding Technical Achievement Award
@@ -220,14 +187,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="2022-2023"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">
           Software Test Engineer
@@ -246,14 +206,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--education"
         date="Certified October 2023" // Replace with the actual date of completion
-        iconStyle={{ background: "#6BA3D6", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-graduation-cap"></i>
-          </div>
-        }
+        {...timelineKind.education}
       >
         <h4 className="vertical-timeline-element-title">
           Google UX Design Certificate
@@ -271,14 +224,7 @@ const CareerTimeline = () => {
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="2023-present"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
         <h4 className="vertical-timeline-element-title">AV Technician</h4>
         <h5 className="vertical-timeline-element-subtitle">
@@ -292,21 +238,15 @@ const CareerTimeline = () => {
           ensure quality and reliability.
         </p>
       </VerticalTimelineElement>
-
       {/* Digital Content Coordinator */}
       <VerticalTimelineElement
         className="vertical-timeline-element--work"
         date="2024-present"
-        iconStyle={{ background: "#C3CB98", color: "#fff" }}
-        icon={
-          <div
-            style={{ marginTop: "1vh", textAlign: "center", fontSize: "30px" }}
-          >
-            <i className="fa fa-briefcase"></i>
-          </div>
-        }
+        {...timelineKind.work}
       >
-        <h4 className="vertical-timeline-element-title">AV Technician</h4>
+        <h4 className="vertical-timeline-element-title">
+          Digital Content Coordinator
+        </h4>
         <h5 className="vertical-timeline-element-subtitle">
           Independent Contractor
         </h5>
