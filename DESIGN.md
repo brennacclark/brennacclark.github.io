@@ -194,10 +194,10 @@ Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its bac
 Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me"): transparent with an Ink outline. **Sun** (on dark surfaces): Apricot fill with Ink text. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. They are native `<button>`s that scroll to their section.
 
 ### Project Cards
-Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot centered title, a 25vh cover image (`object-fit: cover`), light pill badges for tech/skills, and one apricot link to the live work, repo or file. Links turn Muted and underline on hover; the whole card lifts with the hover shadow.
+Framed pieces on the studio wall, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Surface Dark with 0.9rem corners: a full-width 16:10 image (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Footer Text role · years line, a Fraunces Apricot title, a one-line summary from the résumé in light gray, outlined tag pills, and an Apricot "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
 
-### Badges
-Small light pills (`bg="light"`) with Muted text naming the tech or status ("Angular", "Plaid", "Quality Assurance").
+### Tags
+Small outlined pills on dark cards (1px, 25% white, light gray text) naming the tech ("Angular", "Plaid", "Quality Assurance").
 
 ### Career Timeline (Signature Component)
 "My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.

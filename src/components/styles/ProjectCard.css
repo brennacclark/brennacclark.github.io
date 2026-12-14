@@ -1,0 +1,152 @@
+/* ---------- Project cards: framed pieces on the studio wall ---------- */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.75rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  list-style: none;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--surface-dark);
+  color: var(--paper);
+}
+
+.project-card__media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2c3136;
+}
+
+.project-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.project-card__meta {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--footer-text-color);
+}
+
+.project-card__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.project-card__link {
+  color: var(--apricot);
+  text-decoration: none;
+}
+
+/* Stretch the link over the whole card */
+.project-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card__summary {
+  margin: 0 0 1.1rem;
+  line-height: 1.6;
+  color: #dee2e6;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card__tags li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e9ecef;
+}
+
+/* Visual call to action; the real link is the title */
+.project-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  font-weight: 600;
+  color: var(--apricot);
+}
+
+.project-card__cta i,
+.project-card__cta i:hover {
+  font-size: 0.8em;
+  color: var(--apricot);
+}
+
+/* Hover and keyboard focus: the card lifts (Lift-on-Touch rule) */
+.project-card:hover,
+.project-card:focus-within {
+  box-shadow: 0 8px 16px 0 var(--box-shadow-color);
+}
+
+.project-card:hover .project-card__cta {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-card:focus-within {
+  outline: 3px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.project-card__link:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .project-card__image {
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover .project-card__image {
+    transform: scale(1.03);
+  }
+}
