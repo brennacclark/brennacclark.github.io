@@ -1,4 +1,4 @@
-/* ---------- Project cards: framed pieces on the studio wall ---------- */
+/* ---------- Project cards: light paper cards, like the timeline ---------- */
 
 .project-grid {
   display: grid;
@@ -16,16 +16,18 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  border: 1px solid var(--hairline);
   border-radius: 0.9rem;
-  background: var(--surface-dark);
-  color: var(--paper);
+  background: var(--paper-card);
+  color: var(--text-color);
 }
 
 .project-card__media {
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #2c3136;
+  border-bottom: 1px solid var(--hairline);
+  background: #efe6dc;
 }
 
 .project-card__image {
@@ -48,7 +50,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--footer-text-color);
+  color: var(--ink-soft);
 }
 
 .project-card__title {
@@ -59,7 +61,7 @@
 }
 
 .project-card__link {
-  color: var(--apricot);
+  color: var(--text-color);
   text-decoration: none;
 }
 
@@ -74,7 +76,7 @@
 .project-card__summary {
   margin: 0 0 1.1rem;
   line-height: 1.6;
-  color: #dee2e6;
+  color: #333;
 }
 
 .project-card__tags {
@@ -88,11 +90,11 @@
 
 .project-card__tags li {
   padding: 0.2rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #e9ecef;
+  color: var(--text-color);
 }
 
 /* Visual call to action; the real link is the title */
@@ -102,13 +104,13 @@
   gap: 0.5rem;
   margin: auto 0 0;
   font-weight: 600;
-  color: var(--apricot);
+  color: var(--text-color);
 }
 
 .project-card__cta i,
 .project-card__cta i:hover {
   font-size: 0.8em;
-  color: var(--apricot);
+  color: var(--text-color);
 }
 
 /* Hover and keyboard focus: the card lifts (Lift-on-Touch rule) */

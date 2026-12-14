@@ -10,8 +10,8 @@ colors:
   glow: "rgba(255, 165, 79, 0.1)"
   ink: "#000000"
   muted: "#808080"
-  footer-text: "#ADB5BD"
-  surface-dark: "#212529"
+  footer-text: "#C9BCAE"
+  surface-dark: "#2B2622"
   on-dark: "#FFFFFF"
 typography:
   brand:
@@ -96,7 +96,7 @@ components:
 
 The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say "made by a person", matching the first-person, playful voice in PRODUCT.md.
 
-Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.
+Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: standout milestones and accents on dark surfaces. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Cards are light paper; a warm charcoal is kept for small accents (the primary button, the "What's next" card) and the footer.
 
 Surfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.
 
@@ -113,7 +113,7 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 A warm, sunlit palette: apricot light on cream paper, with garden sage and sky blue as quiet supporting codes.
 
 ### Primary
-- **Primary / Apricot** (#FFB778): the site's highlight color. Project card titles, links inside dark cards, and award/milestone icons on the timeline. Variables: `--link-color`, `--timeline-award-color`.
+- **Primary / Apricot** (#FFB778): the site's highlight color. Text and icons on Surface Dark (the "What's next" title, the primary button's arrow), the Sun button fill, and award/milestone icons on the timeline. Variables: `--link-color`, `--timeline-award-color`.
 
 ### Secondary
 - **Secondary / Sage** (#C3CB98): work and experience entries on the career timeline (icon background). Variable: `--timeline-work-color`.
@@ -130,14 +130,14 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **Hairline** (rgba(0, 0, 0, 0.12), `--hairline`): the timeline card outline.
 - **Ink** (#000000): body text, brand name, nav items, icons, and the glyphs inside timeline icons (7.8–12.3:1 on Sage, Blue and Apricot). Variables: `--text-color`, `--brand-text-color`, `--bio-text-color`, `--icon-color`, `--timeline-icon-glyph-color`.
 - **Muted** (#808080): hover states for links and icons, and badge text. Variables: `--hovered-link-color`, `--hovered-icon-color`, `--badge-color`.
-- **Footer Text** (#ADB5BD): footer copy and link on Surface Dark (7.4:1); the link brightens to On Dark on hover. Variables: `--footer-text-color`, `--footer-link-hover-color`.
-- **Surface Dark** (#212529): project cards and footer (Bootstrap `bg-dark`).
+- **Footer Text** (#C9BCAE, a warm gray): footer copy and link on Surface Dark (8:1); the link brightens to On Dark on hover. Variables: `--footer-text-color`, `--footer-link-hover-color`.
+- **Surface Dark** (#2B2622, a warm charcoal, `--surface-dark`): the footer, the primary button, the pressed filter chip and the "What's next" card. Kept to small areas; large dark panels felt too heavy on the paper.
 - **On Dark** (#FFFFFF): text on dark fills, and the footer link's hover and focus ring.
 
 ### Named Rules
 **The Meaningful Color Rule.** Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
 
-**The Apricot-on-Dark Rule.** Apricot is a light color (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.
+**The Apricot-on-Dark Rule.** Apricot is a light color (1.6:1 on paper). It is only legible on Surface Dark (8.8:1). Never set apricot text on the paper background.
 
 ## Typography
 
@@ -150,7 +150,7 @@ Fraunces brings warmth and polish at large sizes; Roboto keeps running text clea
 - **Hero** (Fraunces 600, `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, 1.05): "Hey, I'm Brenna!", the page's h1.
 - **Kicker** (Roboto 500, 0.875rem, uppercase, 0.08em tracking, Ink Soft): the small line above each title, with a short Ember rule.
 - **Section title** (Fraunces 600, `clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)`, 1.05): h2 section titles like "My Journey" and "My Projects".
-- **Card title** (Fraunces 600, 1.3rem): timeline stop titles (h3). Project card titles are h3 at Bootstrap h4 size in Roboto.
+- **Card title** (Fraunces 600, 1.3rem): timeline stop titles (h3). Project card titles (Fraunces 600, 1.5rem, Ink) are h3 too.
 - **Body Lead** (400, 1.125rem, 1.65): the hero bio and About intro.
 - **Body** (400, 1rem, 1.5): all running text; section intros are centered at `larger` size.
 
@@ -194,10 +194,10 @@ Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its bac
 Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me"): transparent with an Ink outline. **Sun** (on dark surfaces): Apricot fill with Ink text. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. They are native `<button>`s that scroll to their section.
 
 ### Project Cards
-Framed pieces on the studio wall, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Surface Dark with 0.9rem corners: a full-width 16:10 image (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Footer Text role · years line, a Fraunces Apricot title, a one-line summary from the résumé in light gray, outlined tag pills, and an Apricot "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
+Light paper cards, matching the timeline, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Paper Card with a Hairline outline and 0.9rem corners: a full-width 16:10 image on a sand (#EFE6DC) well with a Hairline below it (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Ink Soft role · years line, a Fraunces Ink title, a one-line summary from the résumé in #333, outlined tag pills, and an Ink "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
 
 ### Tags
-Small outlined pills on dark cards (1px, 25% white, light gray text) naming the tech ("Angular", "Plaid", "Quality Assurance").
+Small outlined pills on project cards (1px, 20% black, Ink text) naming the tech ("Angular", "Plaid", "Quality Assurance").
 
 ### Career Timeline (Signature Component)
 "My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.
@@ -225,7 +225,7 @@ A dark band with three centered lines in small Footer Text (0.875rem): copyright
 ### Don't:
 - **Don't** set Apricot (#FFB778) text or icons on the paper background (1.6:1); use it only on Surface Dark.
 - **Don't** put white text or glyphs on Sage or Apricot (1.7:1) or Blue (2.7:1); use Ink.
-- **Don't** use Muted (#808080) for small text: it is 3.9:1 on Surface Dark and 3.7:1 on paper, both under AA. Use Footer Text (#ADB5BD) on dark; on paper, use Ink. Today's link and icon hover states still use Muted.
+- **Don't** use Muted (#808080) for small text: it is 3.9:1 on Surface Dark and 3.7:1 on paper, both under AA. Use Footer Text (#C9BCAE) on dark; on paper, use Ink. Today's link and icon hover states still use Muted.
 - **Don't** size text in viewport units (`vh`/`vw`); use rem so text follows zoom.
 - **Don't** add resting drop shadows or glossy effects; the studio is flat and matte.
 - **Don't** add a third typeface; Fraunces is for display text only and Roboto does the rest.

@@ -13,7 +13,7 @@
   --timeline-education-color: #6ba3d6;
   --timeline-award-color: #ffb778;
   --timeline-icon-glyph-color: black;
-  --footer-text-color: #adb5bd;
+  --footer-text-color: #c9bcae;
   --footer-link-hover-color: #ffffff;
   --box-shadow-color: rgba(0, 0, 0, 0.4);
   --icon-color: black;
@@ -26,7 +26,7 @@
   --apricot: #ffb778;
   --ember: #c76a1a;
   --ring-gold: #ffd700;
-  --surface-dark: #212529;
+  --surface-dark: #2b2622;
   --hairline: rgba(0, 0, 0, 0.12);
 
   /* Type */
@@ -123,9 +123,10 @@ i:hover {
   color: var(--hovered-icon-color);
 }
 
-/* Footer (background comes from Bootstrap's bg-dark) */
+/* Footer */
 .site-footer {
   width: 100%;
+  background: var(--surface-dark);
   z-index: 1030;
 }
 

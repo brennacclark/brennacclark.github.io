@@ -6,7 +6,7 @@ const deco = (text) => <span aria-hidden="true">{text}</span>;
 
 const Footer = () => {
   return (
-    <footer className="site-footer bg-dark text-white mt-5">
+    <footer className="site-footer text-white mt-5">
       <Container>
         <Row>
           <Col className="text-center">
