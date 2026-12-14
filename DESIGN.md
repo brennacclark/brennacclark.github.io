@@ -96,14 +96,14 @@ components:
 
 The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say "made by a person", matching the first-person, playful voice in PRODUCT.md.
 
-Over that paper, colour is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.
+Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.
 
 Surfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.
 
 **Key Characteristics:**
 - Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.
-- One sans family (Roboto) throughout; friendliness comes from colour and voice, not from type novelty.
-- Colour carries meaning: apricot = highlight/action, sage = work, blue = education.
+- One sans family (Roboto) throughout; friendliness comes from color and voice, not from type novelty.
+- Color carries meaning: apricot = highlight/action, sage = work, blue = education.
 - Flat surfaces that lift with a shadow on hover.
 - A gold-ringed circular logo as the hero's signature mark.
 
@@ -112,7 +112,7 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 A warm, sunlit palette: apricot light on cream paper, with garden sage and sky blue as quiet supporting codes.
 
 ### Primary
-- **Primary / Apricot** (#FFB778): the site's highlight colour. Project card titles, links inside dark cards, and award/milestone icons on the timeline. Variables: `--link-color`, `--timeline-award-color`.
+- **Primary / Apricot** (#FFB778): the site's highlight color. Project card titles, links inside dark cards, and award/milestone icons on the timeline. Variables: `--link-color`, `--timeline-award-color`.
 
 ### Secondary
 - **Secondary / Sage** (#C3CB98): work and experience entries on the career timeline (icon background). Variable: `--timeline-work-color`.
@@ -121,7 +121,7 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **Accent / Blue** (#6BA3D6): education and certification entries on the timeline (icon background). Variable: `--timeline-education-color`.
 
 ### Neutral
-- **Paper** (#FDF6EF, approximate): the effective page colour, built from white noise texture plus the **Glow** (rgba(255, 165, 79, 0.1)) gradient. Variables: `--background-image`, `--background-gradient-end`.
+- **Paper** (#FDF6EF, approximate): the effective page color, built from white noise texture plus the **Glow** (rgba(255, 165, 79, 0.1)) gradient. Variables: `--background-image`, `--background-gradient-end`.
 - **Ring Gold** (#FFD700): the 4px ring around the hero logo only.
 - **Ink** (#000000): body text, brand name, nav items, icons, and the glyphs inside timeline icons (7.8–12.3:1 on Sage, Blue and Apricot). Variables: `--text-color`, `--brand-text-color`, `--bio-text-color`, `--icon-color`, `--timeline-icon-glyph-color`.
 - **Muted** (#808080): hover states for links and icons, and badge text. Variables: `--hovered-link-color`, `--hovered-icon-color`, `--badge-color`.
@@ -130,9 +130,9 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **On Dark** (#FFFFFF): text on dark fills, and the footer link's hover and focus ring.
 
 ### Named Rules
-**The Meaningful Colour Rule.** Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
+**The Meaningful Color Rule.** Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
 
-**The Apricot-on-Dark Rule.** Apricot is a light colour (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.
+**The Apricot-on-Dark Rule.** Apricot is a light color (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.
 
 ## Typography
 
@@ -190,7 +190,7 @@ Framed pieces on the studio wall. Dark (`bg="dark"`) cards with an apricot cente
 Small light pills (`bg="light"`) with Muted text naming the tech or status ("React", "Figma", "Coming Soon!").
 
 ### Career Timeline (Signature Component)
-The "My Journey" story. A vertical alternating timeline (react-vertical-timeline-component) where each entry has a date, an h4 title, an italic h5 organisation line, and a short paragraph. Circular icons are colour-coded: Sage = work, Blue = education/certification, Apricot = award or milestone, each with a centred Ink Font Awesome glyph (1.125rem, 1.75rem from 1170px) and a visually hidden "Work" / "Education" / "Award" label. Kinds are defined once in `timelineKind` in `CareerTimeline.jsx`; entries spread `{...timelineKind.work}` instead of inline styles. Entries animate in on scroll, except under `prefers-reduced-motion`, where they show immediately.
+The "My Journey" story. A vertical alternating timeline (react-vertical-timeline-component) where each entry has a date, an h4 title, an italic h5 organization line, and a short paragraph. Circular icons are color-coded: Sage = work, Blue = education/certification, Apricot = award or milestone, each with a centered Ink Font Awesome glyph (1.125rem, 1.75rem from 1170px) and a visually hidden "Work" / "Education" / "Award" label. Kinds are defined once in `timelineKind` in `CareerTimeline.jsx`; entries spread `{...timelineKind.work}` instead of inline styles. Entries animate in on scroll, except under `prefers-reduced-motion`, where they show immediately.
 
 ### Contact Links
 Large (48px) black Font Awesome icons for Email, LinkedIn and GitHub, each with a `title`, turning Muted on hover. Below them, an underlined Ink "View my resume" link opens the PDF in a new tab, next to a 48px download icon.
@@ -205,8 +205,8 @@ A dark band with three centered lines in small Footer Text (0.875rem): copyright
 
 ### Do:
 - **Do** put every section on the shared paper background (`--background-image` + `--background-gradient-end`) rather than introducing new flat fills.
-- **Do** use CSS variables from `:root` in `src/App.css` for colour instead of hard-coded hex values in JSX.
-- **Do** keep the timeline colour code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.
+- **Do** use CSS variables from `:root` in `src/App.css` for color instead of hard-coded hex values in JSX.
+- **Do** keep the timeline color code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.
 - **Do** keep shadows for hover feedback only (`0 8px 16px 0 rgba(0, 0, 0, 0.4)`).
 - **Do** meet WCAG 2.1 AA (required by PRODUCT.md): text at least 4.5:1, icons and UI parts at least 3:1, visible keyboard focus.
 

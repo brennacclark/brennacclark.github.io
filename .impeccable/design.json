@@ -222,7 +222,7 @@
       "name": "Career Timeline Entry",
       "kind": "custom",
       "refersTo": "timeline-icon-work",
-      "description": "Colour-coded circular icon with dated entry card (Sage work, Blue education, Apricot milestone).",
+      "description": "Color-coded circular icon with dated entry card (Sage work, Blue education, Apricot milestone).",
       "html": "<div class=\"ds-tl\"><div class=\"ds-tl-icon ds-tl-work\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"#000\"><path d=\"M10 4h4a2 2 0 0 1 2 2v1h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4v1z\"/></svg><span class=\"ds-sr\">Work</span></div><div class=\"ds-tl-card\"><span class=\"ds-tl-date\">2015-2022</span><h4>Software Engineer</h4><h5>IBM Order Management, Littleton, MA</h5><p>Led automation for order management applications.</p></div></div>",
       "css": ".ds-tl{display:flex;gap:16px;align-items:flex-start;font-family:Roboto,Helvetica,Arial,sans-serif}.ds-tl-icon{flex:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}.ds-tl-work{background:#C3CB98}.ds-tl-edu{background:#6BA3D6}.ds-tl-milestone{background:#FFB778}.ds-tl-card{background:#fff;border-radius:.25em;padding:1em;box-shadow:0 3px 0 #ddd;max-width:360px}.ds-tl-date{font-size:.85rem;color:#555}.ds-tl-card h4{margin:.25em 0;font-weight:500}.ds-tl-card h5{margin:0 0 .5em;font-style:italic;font-weight:500;font-size:1rem}.ds-tl-card p{margin:0}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
     },
@@ -253,23 +253,23 @@
   ],
   "narrative": {
     "northStar": "The Sunlit Studio",
-    "overview": "The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say \"made by a person\", matching the first-person, playful voice in PRODUCT.md.\n\nOver that paper, colour is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.\n\nSurfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.",
+    "overview": "The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say \"made by a person\", matching the first-person, playful voice in PRODUCT.md.\n\nOver that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: links, project titles and standout milestones. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Dark cards and the footer act like framed pieces pinned up in the studio, giving project work a gallery feel against the light paper.\n\nSurfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.",
     "keyCharacteristics": [
       "Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.",
-      "One sans family (Roboto) throughout; friendliness comes from colour and voice, not from type novelty.",
-      "Colour carries meaning: apricot = highlight/action, sage = work, blue = education.",
+      "One sans family (Roboto) throughout; friendliness comes from color and voice, not from type novelty.",
+      "Color carries meaning: apricot = highlight/action, sage = work, blue = education.",
       "Flat surfaces that lift with a shadow on hover.",
       "A gold-ringed circular logo as the hero's signature mark."
     ],
     "rules": [
       {
-        "name": "The Meaningful Colour Rule",
+        "name": "The Meaningful Color Rule",
         "body": "Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.",
         "section": "colors"
       },
       {
         "name": "The Apricot-on-Dark Rule",
-        "body": "Apricot is a light colour (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.",
+        "body": "Apricot is a light color (1.6:1 on paper). It is only legible on Surface Dark (9:1). Never set apricot text on the paper background.",
         "section": "colors"
       },
       {
@@ -280,8 +280,8 @@
     ],
     "dos": [
       "**Do** put every section on the shared paper background (`--background-image` + `--background-gradient-end`) rather than introducing new flat fills.",
-      "**Do** use CSS variables from `:root` in `src/App.css` for colour instead of hard-coded hex values in JSX.",
-      "**Do** keep the timeline colour code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.",
+      "**Do** use CSS variables from `:root` in `src/App.css` for color instead of hard-coded hex values in JSX.",
+      "**Do** keep the timeline color code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.",
       "**Do** keep shadows for hover feedback only (`0 8px 16px 0 rgba(0, 0, 0, 0.4)`).",
       "**Do** meet WCAG 2.1 AA (required by PRODUCT.md): text at least 4.5:1, icons and UI parts at least 3:1, visible keyboard focus."
     ],
