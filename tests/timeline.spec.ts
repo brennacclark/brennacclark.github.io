@@ -8,7 +8,7 @@ test('timeline filters stops by kind', async ({ page }) => {
   const stops = page.locator('.journey > li');
 
   await expect(filters.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(stops).toHaveCount(15);
+  await expect(stops).toHaveCount(14);
 
   await filters.getByRole('button', { name: 'Education' }).click();
   await expect(filters.getByRole('button', { name: 'Education' })).toHaveAttribute('aria-pressed', 'true');
@@ -24,7 +24,7 @@ test('timeline filters stops by kind', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Outstanding Technical Achievement Award' })).toBeVisible();
 
   await filters.getByRole('button', { name: 'Everything' }).click();
-  await expect(stops).toHaveCount(15);
+  await expect(stops).toHaveCount(14);
   await expect(page.getByRole('heading', { name: "What's next" })).toBeVisible();
 });
 

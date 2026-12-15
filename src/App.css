@@ -130,6 +130,13 @@ body > div {
   color: var(--text-color);
 }
 
+.brand-text:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .container {
   width: 100%;
   max-width: 1140px;

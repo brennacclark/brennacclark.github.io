@@ -7,9 +7,8 @@ export const projects = [
     years: "2026 – present",
     summary:
       "Onboarding and account creation for a white-label, multi-tenant platform used by 12 enterprise clients on web, iOS and Android.",
-    image: "/fusion_desktop.png",
+    image: "/fusion_desktop.webp",
     imageAlt: "IQVESTOR sign-in screen with username and password fields",
-    imagePosition: "center 25%",
     tags: ["Angular", "Ionic", "i18n", "Accessibility"],
     link: {
       href: "https://fusioniq.io",

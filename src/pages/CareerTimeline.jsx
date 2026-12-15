@@ -87,7 +87,7 @@ const WhatsNext = ({ side }) => {
   return (
     <li ref={ref} className={stopClass(side, "end", visible)}>
       <span className="journey__marker">
-        <i className="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        <i className="fa-solid fa-arrow-up" aria-hidden="true"></i>
       </span>
       <div className="journey__card">
         <h3 className="journey__title display-type">What&apos;s next</h3>
@@ -140,15 +140,17 @@ const CareerTimeline = () => {
         Showing {stops.length} {stops.length === 1 ? "stop" : "stops"}
       </p>
 
+      {/* Newest first, so "What's next" sits at the top, just ahead of the
+          current job */}
       <ol className="journey">
+        <WhatsNext side="left" />
         {stops.map((entry, i) => (
           <JourneyStop
             key={`${entry.title}-${entry.date}`}
             {...entry}
-            side={i % 2 === 0 ? "left" : "right"}
+            side={i % 2 === 0 ? "right" : "left"}
           />
         ))}
-        <WhatsNext side={stops.length % 2 === 0 ? "left" : "right"} />
       </ol>
     </div>
   );

@@ -17,22 +17,21 @@ function App() {
     <div className="App">
       <Header />
       <main className="content-wrapper">
-        <Element name="home">
+        <Element name="home" id="home">
           <Home />
         </Element>
         <SectionDivider />
-        <Element name="about">
+        <Element name="about" id="about">
           <About />
         </Element>
 
         <SectionDivider />
-        <Element name="projects">
+        <Element name="projects" id="projects">
           <Projects />
         </Element>
 
         <SectionDivider />
-        
-        <Element name="contact">
+        <Element name="contact" id="contact">
           <Contact />
         </Element>
       </main>
