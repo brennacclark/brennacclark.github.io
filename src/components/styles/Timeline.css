@@ -173,29 +173,6 @@
   margin-bottom: 0;
 }
 
-/* "What's next": the end of the timeline. A dashed outline, like a stop
-   that hasn't been filled in yet. */
-.journey__stop--end .journey__marker {
-  border: 2px dashed var(--line-strong);
-  background: var(--paper-card);
-  box-shadow: none;
-}
-
-/* The end marker is card-colored, so its arrow follows the text color */
-.journey__stop--end .journey__marker i,
-.journey__stop--end .journey__marker i:hover {
-  color: var(--text-color);
-}
-
-.journey__stop--end .journey__card {
-  border: 2px dashed var(--line-medium);
-  background: transparent;
-}
-
-.journey__stop--end .journey__text {
-  margin-bottom: 1.1rem;
-}
-
 /* Wide screens: the trail runs down the middle and stops alternate sides,
    tucked together so the layout doesn't leave big gaps */
 @media (min-width: 900px) {

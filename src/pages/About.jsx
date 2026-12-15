@@ -12,18 +12,24 @@ const About = () => {
           Rhode Islander, animal lover, gamer, and most importantly - human!
         </p>
         <p>
-          What I like building most is the part of a product where someone
-          signs up for the first time: onboarding flows, multi-step
-          questionnaires and account creation. I care about those screens
-          working for everyone, in every language a client supports, and with
-          a keyboard or screen reader as well as a mouse.
+          I find it satisfying and rewarding to create an experience that helps
+          the greatest number of people. I’m curious about how modern tools and
+          technology, such as AI, VR and AR, will continue to integrate into
+          our everyday lives.
         </p>
         <p>
-          Lately I&apos;ve also been designing AI-assisted workflows in Claude
-          Code, where agents help with architecture, code review and QA and a
-          person reviews every step. Away from the keyboard you&apos;ll find me
-          at pinball tournaments, volunteering at local events, or hanging out
-          with my cat, Pretzel.
+          What will the future of human-tech relations look like? How can we
+          create tools and experiences that adapt to the needs of the customers,
+          industry, and modern society? And how can we continuously adapt in a
+          responsible, ethical, and equitable way?
+        </p>
+        <p>
+          I get to work on those questions day to day. I design AI-assisted
+          development workflows in Claude Code, with agents that help with
+          architecture, code review and QA, and a person reviewing every step,
+          so the speed AI brings doesn&apos;t come at the cost of judgment and
+          accountability. I also focus on accessibility. A product isn&apos;t
+          equitable if some people can&apos;t use it.
         </p>
         {/* <h3 className="mt-5 mb-4">My Skills</h3>
             <p>
