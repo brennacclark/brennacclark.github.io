@@ -65,8 +65,10 @@ npm run dev        # start the dev server at http://localhost:5173
 npm run lint       # check the code with ESLint
 npm run build      # build the site into dist/
 npx playwright test  # run the end-to-end tests (Chromium, Firefox and WebKit)
-npm run deploy     # build and publish to GitHub Pages
+npm run deploy     # build and publish to GitHub Pages by hand
 ```
+
+You usually won't need `npm run deploy`: every push to `main` runs the Playwright tests in GitHub Actions, and once they pass, the site is built and published to the `gh-pages` branch automatically. You can also start a deploy from the Actions tab ("Deploy to GitHub Pages", then "Run workflow").
 
 The first time you run the tests, install the browsers with `npx playwright install`.
 

@@ -217,6 +217,9 @@ Under the section heading, three light link cards (Email, LinkedIn, GitHub), thr
 ### Hero
 Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Source Serif 4 h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags, drawn from the résumé's skills ("Angular & TypeScript", "RxJS", "Ionic & Capacitor", "Enterprise platforms", "Internationalization (i18n)", "Accessibility", "Testing (Vitest, Jest, Cypress)", "UX design", "AI-assisted development"), are small Paper Card pills that wrap onto as many rows as they need. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
 
+### Favicon
+A "BC" monogram in Source Serif 4 Bold, Surface Dark (#2B2622) letters on an Apricot circle. The letters are converted to outlines, so the icon doesn't depend on the font loading. `favicon.svg` for modern browsers, `favicon.ico` (16/32/48) as a fallback, and a square 180px `apple-touch-icon.png` for home screens (iOS rounds the corners itself).
+
 ### Footer
 One compact Surface Dark band (max 1140px, 1.75rem padding) with three items in Footer Text at 0.875rem: "© {year} Brenna Clark. All rights reserved.", "Created with curiosity, love, magic and tea", and an underlined "Browse the code on GitHub" link with a GitHub icon that brightens to On Dark on hover. Spread across one row on wide screens; stacked and centered below 760px.
 
