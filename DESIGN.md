@@ -4,7 +4,7 @@ description: A warm, sunlit personal portfolio on textured paper.
 colors:
   primary: "#FFB778"
   secondary: "#C3CB98"
-  accent: "#6BA3D6"
+  accent: "#B89BBD"
   ring-gold: "#FFD700"
   paper: "#FDF6EF"
   glow: "rgba(255, 165, 79, 0.1)"
@@ -96,7 +96,7 @@ components:
 
 The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say "made by a person", matching the first-person, playful voice in PRODUCT.md.
 
-Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: standout milestones and accents on dark surfaces. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Cards are light paper; a warm charcoal is kept for small accents (the primary buttons, the pressed filter chip) and the footer.
+Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: standout milestones and accents on dark surfaces. Sage and plum appear mostly in the career timeline, where they code each entry by kind. Cards are light paper; a warm charcoal is kept for small accents (the primary buttons, the pressed filter chip) and the footer.
 
 Surfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.
 
@@ -104,13 +104,13 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 - Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.
 - Two families: Fraunces (a warm editorial serif) for the name, section titles and timeline titles; Roboto for everything else.
 - Warm but professional: the audience is mostly enterprise and financial software, so personality comes from the paper, the portrait and the voice, not from decoration.
-- Color carries meaning: apricot = highlight/action, sage = work, blue = education.
+- Color carries meaning: apricot = highlight/action, sage = work, plum = education.
 - Flat surfaces that lift with a shadow on hover.
 - A gold-ringed circular logo as the hero's signature mark.
 
 ## Colors
 
-A warm, sunlit palette: apricot light on cream paper, with garden sage and sky blue as quiet supporting codes.
+A warm, sunlit palette: apricot light on cream paper, with garden sage and dusty plum as quiet supporting codes.
 
 ### Primary
 - **Primary / Apricot** (#FFB778): the site's highlight color. Icons on Surface Dark (the primary button's arrow) and award/milestone markers on the timeline. Variables: `--link-color`, `--timeline-award-color`.
@@ -119,7 +119,7 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **Secondary / Sage** (#C3CB98): work and experience entries on the career timeline (icon background). Variable: `--timeline-work-color`.
 
 ### Tertiary
-- **Accent / Blue** (#6BA3D6): education and certification entries on the timeline (icon background). Variable: `--timeline-education-color`.
+- **Accent / Plum** (#B89BBD, a dusty plum that stays warm beside sage and apricot): education and certification entries on the timeline (icon background). Variable: `--timeline-education-color`.
 
 ### Neutral
 - **Paper** (#FDF6EF, approximate): the effective page color, built from white noise texture plus the **Glow** (rgba(255, 165, 79, 0.1)) gradient. Variables: `--background-image`, `--background-gradient-end`.
@@ -142,7 +142,7 @@ The same studio after sunset. Every color comes from a token in `App.css`; `[dat
 - An inline script in `index.html` sets the theme before the page draws (the visitor's saved choice, otherwise `prefers-color-scheme`), so there is no flash. It also sets `data-bs-theme` so Bootstrap follows along.
 
 ### Named Rules
-**The Meaningful Color Rule.** Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
+**The Meaningful Color Rule.** Sage, plum and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
 
 **The Apricot-on-Dark Rule.** Apricot is a light color (1.6:1 on paper). It is only legible on Surface Dark (8.8:1). Never set apricot text on the paper background.
 
@@ -225,7 +225,7 @@ One compact Surface Dark band (max 1140px, 1.75rem padding) with three items in 
 ### Do:
 - **Do** put every section on the shared paper background (`--background-image` + `--background-gradient-end`) rather than introducing new flat fills.
 - **Do** use CSS variables from `:root` in `src/App.css` for color instead of hard-coded hex values in JSX.
-- **Do** keep the timeline color code: Sage (#C3CB98) for work, Blue (#6BA3D6) for education, Apricot (#FFB778) for milestones.
+- **Do** keep the timeline color code: Sage (#C3CB98) for work, Plum (#B89BBD) for education, Apricot (#FFB778) for milestones.
 - **Do** keep shadows for hover feedback only (`0 8px 16px 0 rgba(0, 0, 0, 0.4)`).
 - **Do** meet WCAG 2.1 AA (required by PRODUCT.md): text at least 4.5:1, icons and UI parts at least 3:1, visible keyboard focus.
 
