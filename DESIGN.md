@@ -137,7 +137,7 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and dusty
 ### Dark Mode
 The same studio after sunset. Every color comes from a token in `App.css`; `[data-theme="dark"]` on `<html>` swaps the values, so components never test the theme themselves.
 - **Paper** #1C1916 with its own faint grain (`noise-dark.svg`), **Paper Card** #26221E, **Sand** #332D28, **Ink** #F3ECE4, body text #E2D8CD, **Ink Soft** #C9B8A6. Lines and tints flip from black to white at the same strengths (`--hairline`, `--line-soft`, `--line`, `--line-medium`, `--line-strong`, `--hover-tint`).
-- Primary buttons and the pressed chip invert to a cream fill with dark text and an Ember arrow (`--button-bg`, `--button-text`, `--button-accent`). The footer deepens to #141210 so it still reads as a band. The section divider is inverted to cream.
+- Primary buttons and the pressed chip invert to a cream fill with dark text and an Ember arrow (`--button-bg`, `--button-text`, `--button-accent`). The footer deepens to #141210 so it still reads as a band. The section divider wave lightens to #E08A45.
 - Timeline kind colors, apricot and the gold portrait ring keep their values and meanings.
 - An inline script in `index.html` sets the theme before the page draws (the visitor's saved choice, otherwise `prefers-color-scheme`), so there is no flash. It also sets `data-bs-theme` so Bootstrap follows along.
 
@@ -167,7 +167,7 @@ Fraunces brings warmth and polish at large sizes; Roboto keeps running text clea
 - **Container:** content is capped at 1140px (hero, footer, header) or 1040px (timeline, projects); text blocks such as the About intro are centered at about 44rem with 1rem side padding.
 - **Hero:** two columns (text, then portrait) in a 1140px grid, about 1.1 : 0.9, sized to its content (no full-screen minimum height). Stacks below 860px, portrait first.
 - **Projects:** a two-up card grid (`md=5` columns, centered) that stacks on small screens; cards are equal height.
-- **Rhythm:** one gap, `--section-gap` (`clamp(3rem, 2rem + 4vw, 5.5rem)`: about 48px on phones, 83px on a 1280px screen), separates every section, and the decorative `spacer.svg` divider (min(40rem, 60%) wide, sized with width rather than a transform) sits in the middle of it. Each section heading sits 2.5rem above its content. Sections, headings and the footer add no extra padding of their own, so gaps never stack.
+- **Rhythm:** one gap, `--section-gap` (`clamp(3rem, 2rem + 4vw, 5.5rem)`: about 48px on phones, 83px on a 1280px screen), separates every section, and a decorative divider sits in the middle of it: a short (7rem) hand-drawn wave, an inline SVG with a 2.2 rounded stroke in `--divider-color` (Ember in light mode, #E08A45 in dark), echoing the small rules beside the section kickers. Each section heading sits 2.5rem above its content. Sections, headings and the footer add no extra padding of their own, so gaps never stack.
 - **Breakpoints:** 768px (custom hero stack) and Bootstrap `lg` 992px (nav collapses to a hamburger below it).
 
 ## Elevation & Depth

@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import SectionDivider from "./components/SectionDivider";
 
 // Google Analytics is loaded by the gtag script in index.html.
 function App() {
@@ -19,17 +20,17 @@ function App() {
         <Element name="home">
           <Home />
         </Element>
-        <img src="/spacer.svg" alt="" className="section-divider" />
+        <SectionDivider />
         <Element name="about">
           <About />
         </Element>
 
-        <img src="/spacer.svg" alt="" className="section-divider" />
+        <SectionDivider />
         <Element name="projects">
           <Projects />
         </Element>
 
-        <img src="/spacer.svg" alt="" className="section-divider" />
+        <SectionDivider />
         
         <Element name="contact">
           <Contact />
