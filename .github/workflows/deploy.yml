@@ -41,8 +41,11 @@ jobs:
     - name: Publish dist/ to the gh-pages branch
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # gh-pages can't parse the bot's name and email from its -u option, so
+      # set them in git config, which it reads instead
       run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
         npx gh-pages -d dist \
-          -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>" \
           -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" \
           -m "Deploy ${{ github.event.workflow_run.head_sha || github.sha }}"
