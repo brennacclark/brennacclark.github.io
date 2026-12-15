@@ -1,7 +1,31 @@
-
+import { Fragment } from "react";
 import SectionHeading from "../components/SectionHeading";
+import "../components/styles/Contact.css";
 
 const RESUME_PDF = "/BrennaClark_Resume_2026.pdf";
+
+const channels = [
+  {
+    label: "Email",
+    detail: "brennacclark@gmail.com",
+    href: "mailto:brennacclark@gmail.com",
+    icon: "fa-solid fa-envelope",
+  },
+  {
+    label: "LinkedIn",
+    detail: "in/brennacclark",
+    href: "https://www.linkedin.com/in/brennacclark/",
+    icon: "fa-brands fa-linkedin-in",
+    external: true,
+  },
+  {
+    label: "GitHub",
+    detail: "@brennacclark",
+    href: "https://github.com/brennacclark",
+    icon: "fa-brands fa-github",
+    external: true,
+  },
+];
 
 const Contact = () => {
   return (
@@ -12,94 +36,70 @@ const Contact = () => {
         intro="Let's get in touch."
       />
 
-      {/* Body Container */}
-      <div
-        className="contactBody"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-        }}
-      >
-        {/* Contact Links */}
-        <div
-          className="contactLinkContainer"
-          style={{
-            paddingTop: "10vh",
-            marginBottom: "10vh",
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            width: "100%",
-          }}
-        >
+      <div className="contact">
+        <ul className="contact__channels">
+          {channels.map(({ label, detail, href, icon, external }) => (
+            <li key={label}>
+              <a
+                className="contact-card"
+                href={href}
+                {...(external && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+              >
+                <span className="contact-card__icon" aria-hidden="true">
+                  <i className={icon}></i>
+                </span>
+                <span className="contact-card__text">
+                  <span className="contact-card__label">{label}</span>
+                  <span className="contact-card__detail">
+                    {detail.split("@").map((part, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && (
+                          <>
+                            @<wbr />
+                          </>
+                        )}
+                        {part}
+                      </Fragment>
+                    ))}
+                  </span>
+                </span>
+                {external && (
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="contact__resume">
           <div>
-            {/* Email */}
-            <a href="mailto:brennacclark@gmail.com" title="Email" aria-label="Email">
-              <i
-                className="fa-solid fa-envelope"
-                style={{ fontSize: "48px", margin: "0 15px" }}
-              ></i>
-            </a>
+            <p className="contact__resume-title display-type">Resume</p>
+            <p className="contact__resume-detail">PDF, updated 2026</p>
           </div>
-          <div>
-            {/* LinkedIn */}
+          <div className="contact__resume-actions">
             <a
-              href="https://www.linkedin.com/in/brennacclark/"
+              className="pill-button pill-button--ghost"
+              href={RESUME_PDF}
               target="_blank"
               rel="noopener noreferrer"
-              title="LinkedIn"
-              aria-label="LinkedIn"
             >
-              <i
-                className="fa-brands fa-linkedin-in"
-                style={{ fontSize: "48px", margin: "0 15px" }}
-              ></i>
+              View resume
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-          </div>
-          <div>
-            {/* GitHub */}
             <a
-              href="https://github.com/brennacclark"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub"
-              aria-label="GitHub"
+              className="pill-button pill-button--primary"
+              href={RESUME_PDF}
+              download
             >
-              <i
-                className="fa-brands fa-github"
-                style={{ fontSize: "48px", margin: "0 15px" }}
-              ></i>
+              <i className="fa-solid fa-download" aria-hidden="true"></i>
+              Download resume
             </a>
           </div>
         </div>
       </div>
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          width: "100%",
-          margin: "1vw",
-        }}
-      >
-        <a
-          href={RESUME_PDF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="resume-link"
-        >
-          View my resume
-        </a>
-        <a href={RESUME_PDF} download aria-label="Download resume PDF">
-          <i
-            className="fa-solid fa-download"
-            style={{ fontSize: "48px", margin: "0 15px" }}
-          ></i>
-        </a>
-      </div>
-
     </div>
   );
 };

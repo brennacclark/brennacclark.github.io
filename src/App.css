@@ -161,18 +161,6 @@ i:hover {
   border: none;
 }
 
-/* Resume link on the paper background: Ink, not Apricot (see DESIGN.md,
-   "The Apricot-on-Dark Rule") */
-.resume-link {
-  font-size: 1.25rem;
-  color: var(--text-color);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.resume-link:hover {
-  text-decoration-thickness: 2px;
-}
 
 /* Hand-drawn divider between sections (decorative) */
 .section-divider {

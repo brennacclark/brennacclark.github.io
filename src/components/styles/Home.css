@@ -81,10 +81,12 @@
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.pill-button--primary {
+.pill-button--primary,
+.pill-button--primary:hover {
   background: var(--surface-dark);
   border-color: var(--surface-dark);
   color: var(--paper);
@@ -95,7 +97,8 @@
   color: var(--apricot);
 }
 
-.pill-button--ghost {
+.pill-button--ghost,
+.pill-button--ghost:hover {
   background: transparent;
   color: var(--text-color);
 }
@@ -200,13 +203,6 @@
   .hero__bio {
     margin-inline: auto;
   }
-}
-
-/* ---------- Contact section (unchanged) ---------- */
-
-.contactBody {
-  padding: 10px;
-  margin: 0 10vw;
 }
 
 /* Legacy global: Bootstrap's .text-center also gets extra top padding and a

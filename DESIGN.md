@@ -204,8 +204,8 @@ Small outlined pills on project cards (1px, 20% black, Ink text) naming the tech
 
 Filter chips above the timeline (Everything, Work, Education, Awards, each with a dot in its kind color) use `aria-pressed`, and a polite live region announces how many stops are showing. The timeline always ends with "What's next": a Surface Dark card with an Apricot title and a Sun "Get in touch" button to Contact. Stops fade up as they scroll into view, except under `prefers-reduced-motion`. Entries live in `src/data/timeline.js`.
 
-### Contact Links
-Large (48px) black Font Awesome icons for Email, LinkedIn and GitHub, each with a `title`, turning Muted on hover. Below them, an underlined Ink "View my resume" link opens the PDF in a new tab, next to a 48px download icon.
+### Contact
+Under the section heading, three light link cards (Email, LinkedIn, GitHub), three across from 960px and stacked below that. Each card is Paper Card with a Hairline outline and 0.9rem corners: an Ink icon in a sand (#EFE6DC) circle, a bold label, and the address or handle in Ink Soft (addresses only break after the "@"). Cards lift on hover with the label underlined; focus draws a 3px Ink ring. Below them, a résumé bar in the same card style: a Fraunces "Resume" title with "PDF, updated 2026", a Ghost "View resume" pill (new tab) and a Primary "Download resume" pill.
 
 ### Hero
 Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Fraunces h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags ("Angular & TypeScript", "Enterprise platforms", "Accessibility", "UX design", "AI-assisted development") are small Paper Card pills. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
