@@ -1,10 +1,15 @@
 import { scroller } from "react-scroll";
 import "../components/styles/Home.css";
 
+// From the resume's skills section, most central first
 const focusAreas = [
   "Angular & TypeScript",
+  "RxJS",
+  "Ionic & Capacitor",
   "Enterprise platforms",
+  "Internationalization (i18n)",
   "Accessibility",
+  "Testing (Vitest, Jest, Cypress)",
   "UX design",
   "AI-assisted development",
 ];
