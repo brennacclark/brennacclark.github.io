@@ -20,7 +20,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 1rem;
-  border: 1px solid rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-medium);
   border-radius: 999px;
   background: transparent;
   color: var(--text-color);
@@ -30,13 +30,13 @@
 }
 
 .journey__chip:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--hover-tint);
 }
 
 .journey__chip[aria-pressed="true"] {
-  background: var(--surface-dark);
-  border-color: var(--surface-dark);
-  color: var(--paper);
+  background: var(--button-bg);
+  border-color: var(--button-bg);
+  color: var(--button-text);
 }
 
 .journey__chip:focus-visible {
@@ -47,7 +47,7 @@
 .journey__dot {
   width: 0.75rem;
   height: 0.75rem;
-  border: 1.5px solid rgba(0, 0, 0, 0.55);
+  border: 1.5px solid var(--line-strong);
   border-radius: 50%;
 }
 
@@ -80,7 +80,7 @@
   top: 1rem;
   bottom: 1rem;
   left: calc(1.375rem - 1px);
-  border-left: 2px solid rgba(0, 0, 0, 0.15);
+  border-left: 2px solid var(--line-soft);
 }
 
 .journey__stop {
@@ -99,7 +99,7 @@
   height: 2.75rem;
   border: 3px solid var(--paper);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--line-soft);
   font-size: 1.05rem;
 }
 
@@ -176,13 +176,19 @@
 /* "What's next": the end of the timeline. A dashed outline, like a stop
    that hasn't been filled in yet. */
 .journey__stop--end .journey__marker {
-  border: 2px dashed rgba(0, 0, 0, 0.45);
+  border: 2px dashed var(--line-strong);
   background: var(--paper-card);
   box-shadow: none;
 }
 
+/* The end marker is card-colored, so its arrow follows the text color */
+.journey__stop--end .journey__marker i,
+.journey__stop--end .journey__marker i:hover {
+  color: var(--text-color);
+}
+
 .journey__stop--end .journey__card {
-  border: 2px dashed rgba(0, 0, 0, 0.3);
+  border: 2px dashed var(--line-medium);
   background: transparent;
 }
 

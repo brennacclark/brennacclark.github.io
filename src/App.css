@@ -1,33 +1,52 @@
-/* Define CSS variables for the light theme */
+/* Theme tokens. Light is the default; [data-theme="dark"] on <html> (set by
+   the script in index.html and the header toggle) swaps in the dark values. */
 :root {
+  color-scheme: light;
+
   --background-gradient-start: transparent;
   --background-gradient-end: rgba(255, 165, 79, 0.1);
   --background-image: url('/noise.svg');
-  --text-color: black;
-  --link-color: #ffb778;
-  --hovered-link-color: gray;
-  --brand-text-color: black;
-  --bio-text-color: black;
+  --text-color: #000000;
+  --text-body: #2b2b2b;
+  --brand-text-color: var(--text-color);
+  --bio-text-color: var(--text-color);
   --timeline-subtitle-style: italic;
   --timeline-work-color: #c3cb98;
   --timeline-education-color: #6ba3d6;
   --timeline-award-color: #ffb778;
-  --timeline-icon-glyph-color: black;
+  --timeline-icon-glyph-color: #000000;
+  --footer-bg: #2b2622;
   --footer-text-color: #c9bcae;
   --footer-link-hover-color: #ffffff;
   --box-shadow-color: rgba(0, 0, 0, 0.4);
-  --icon-color: black;
-  --hovered-icon-color: gray;
+  --icon-color: var(--text-color);
+  --hovered-icon-color: var(--ink-soft);
 
   /* Sunlit Studio palette */
   --paper: #fdf6ef;
   --paper-card: #fffbf6;
+  --sand: #efe6dc;
   --ink-soft: #5b4636;
   --apricot: #ffb778;
   --ember: #c76a1a;
   --ring-gold: #ffd700;
   --surface-dark: #2b2622;
+
+  /* Lines and tints (ink at different strengths) */
   --hairline: rgba(0, 0, 0, 0.12);
+  --line-soft: rgba(0, 0, 0, 0.15);
+  --line: rgba(0, 0, 0, 0.2);
+  --line-medium: rgba(0, 0, 0, 0.3);
+  --line-strong: rgba(0, 0, 0, 0.45);
+  --hover-tint: rgba(0, 0, 0, 0.05);
+
+  /* Primary buttons and the pressed filter chip */
+  --button-bg: var(--surface-dark);
+  --button-text: var(--paper);
+  --button-accent: var(--apricot);
+
+  /* The hand-drawn section divider is a black image */
+  --divider-filter: none;
 
   /* Space between sections (one value, so every gap matches) */
   --section-gap: clamp(3rem, 2rem + 4vw, 5.5rem);
@@ -35,6 +54,38 @@
   /* Type */
   --font-body: Roboto, Helvetica, Arial, sans-serif;
   --font-display: Fraunces, Georgia, "Times New Roman", serif;
+}
+
+/* Dark: the same studio after sunset. Warm deep-brown paper with its own
+   grain, slightly lighter cards, cream text. Timeline colors and apricot
+   keep their meanings. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background-gradient-end: rgba(255, 165, 79, 0.05);
+  --background-image: url('/noise-dark.svg');
+  --text-color: #f3ece4;
+  --text-body: #e2d8cd;
+  --footer-bg: #141210;
+  --box-shadow-color: rgba(0, 0, 0, 0.6);
+
+  --paper: #1c1916;
+  --paper-card: #26221e;
+  --sand: #332d28;
+  --ink-soft: #c9b8a6;
+
+  --hairline: rgba(255, 255, 255, 0.12);
+  --line-soft: rgba(255, 255, 255, 0.15);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-medium: rgba(255, 255, 255, 0.3);
+  --line-strong: rgba(255, 255, 255, 0.45);
+  --hover-tint: rgba(255, 255, 255, 0.07);
+
+  --button-bg: #f3ece4;
+  --button-text: #1c1916;
+  --button-accent: var(--ember);
+
+  --divider-filter: invert(1);
 }
 
 /* Display type: Fraunces with its soft, slightly wonky shapes turned on */
@@ -49,6 +100,8 @@ html,
 body {
   width: 100%;
   font-family: var(--font-body);
+  color: var(--text-color);
+  background-color: var(--paper);
   background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
     var(--background-image);
 }
@@ -130,7 +183,7 @@ i:hover {
 .site-footer {
   width: 100%;
   margin-top: var(--section-gap);
-  background: var(--surface-dark);
+  background: var(--footer-bg);
 }
 
 .site-footer__inner {
@@ -187,6 +240,67 @@ i:hover {
    focus ring stays for keyboard visitors. */
 .navbar-toggler {
   border: none;
+  color: var(--text-color);
+}
+
+/* Fixed header on the same textured paper as the page */
+.site-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: none;
+  background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
+    var(--background-image);
+}
+
+/* Light/dark switch: a round icon button at the end of the header */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper-card);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.theme-toggle i,
+.theme-toggle i:hover {
+  color: inherit;
+}
+
+.theme-toggle:hover {
+  background: var(--hover-tint);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+/* On small screens the switch sits beside the menu button, not inside it */
+@media (max-width: 991.98px) {
+  .site-header .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header .theme-toggle {
+    order: 1;
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+
+  .site-header .navbar-toggler {
+    order: 2;
+  }
+
+  .site-header .navbar-collapse {
+    order: 3;
+  }
 }
 
 
@@ -197,6 +311,7 @@ i:hover {
   width: min(40rem, 60%);
   height: auto;
   margin: var(--section-gap) auto;
+  filter: var(--divider-filter);
 }
 
 /* About intro paragraphs */

@@ -134,6 +134,13 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **Surface Dark** (#2B2622, a warm charcoal, `--surface-dark`): the footer, the primary buttons and the pressed filter chip. Kept to small areas; large dark panels felt too heavy on the paper.
 - **On Dark** (#FFFFFF): text on dark fills, and the footer link's hover and focus ring.
 
+### Dark Mode
+The same studio after sunset. Every color comes from a token in `App.css`; `[data-theme="dark"]` on `<html>` swaps the values, so components never test the theme themselves.
+- **Paper** #1C1916 with its own faint grain (`noise-dark.svg`), **Paper Card** #26221E, **Sand** #332D28, **Ink** #F3ECE4, body text #E2D8CD, **Ink Soft** #C9B8A6. Lines and tints flip from black to white at the same strengths (`--hairline`, `--line-soft`, `--line`, `--line-medium`, `--line-strong`, `--hover-tint`).
+- Primary buttons and the pressed chip invert to a cream fill with dark text and an Ember arrow (`--button-bg`, `--button-text`, `--button-accent`). The footer deepens to #141210 so it still reads as a band. The section divider is inverted to cream.
+- Timeline kind colors, apricot and the gold portrait ring keep their values and meanings.
+- An inline script in `index.html` sets the theme before the page draws (the visitor's saved choice, otherwise `prefers-color-scheme`), so there is no flash. It also sets `data-bs-theme` so Bootstrap follows along.
+
 ### Named Rules
 **The Meaningful Color Rule.** Sage, blue and apricot on the timeline each mean one thing (work, education, milestone). Never use them as decoration somewhere their meaning would be confused.
 
@@ -185,7 +192,7 @@ The header has `box-shadow: none` and shares the page's paper texture, so it rea
 ## Components
 
 ### Navigation
-Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its background, the bold "Brenna Clark" wordmark on the left and About / Projects / Contact links on the right in Ink with no underline. It collapses to a black hamburger (Font Awesome `fa-bars`) below 992px and closes when a link is chosen.
+Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its background, the bold "Brenna Clark" wordmark on the left and About / Projects / Contact links on the right in Ink with no underline, then a round theme switch (moon in light mode, sun in dark; a toggle button with `aria-pressed` and the name "Dark mode") that saves the choice in `localStorage`. Until a visitor picks, the site follows their device setting. Below 992px the links collapse to an Ink hamburger (Font Awesome `fa-bars`) that closes when a link is chosen; the theme switch stays visible beside it.
 
 ### Section Headings
 `SectionHeading` gives every section the same opening: an uppercase Ink Soft kicker between two short Ember rules ("About", "Experience", "Selected work", "Contact"), a Fraunces title, and an optional Ink Soft intro line. Centered, max 42rem wide.

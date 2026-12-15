@@ -27,7 +27,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 1px solid var(--hairline);
-  background: #efe6dc;
+  background: var(--sand);
 }
 
 .project-card__image {
@@ -76,7 +76,7 @@
 .project-card__summary {
   margin: 0 0 1.1rem;
   line-height: 1.6;
-  color: #333;
+  color: var(--text-body);
 }
 
 .project-card__tags {
@@ -90,7 +90,7 @@
 
 .project-card__tags li {
   padding: 0.2rem 0.65rem;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 500;

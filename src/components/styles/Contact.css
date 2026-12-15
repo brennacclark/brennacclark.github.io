@@ -43,7 +43,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background: #efe6dc;
+  background: var(--sand);
   font-size: 1.15rem;
 }
 

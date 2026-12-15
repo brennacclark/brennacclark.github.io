@@ -49,7 +49,7 @@
 
 .tag {
   padding: 0.3rem 0.8rem;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--paper-card);
   font-size: 0.875rem;
@@ -86,14 +86,14 @@
 
 .pill-button--primary,
 .pill-button--primary:hover {
-  background: var(--surface-dark);
-  border-color: var(--surface-dark);
-  color: var(--paper);
+  background: var(--button-bg);
+  border-color: var(--button-bg);
+  color: var(--button-text);
 }
 
 .pill-button--primary i,
 .pill-button--primary i:hover {
-  color: var(--apricot);
+  color: var(--button-accent);
 }
 
 .pill-button--ghost,
