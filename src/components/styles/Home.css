@@ -204,10 +204,3 @@
     margin-inline: auto;
   }
 }
-
-/* Legacy global: Bootstrap's .text-center also gets extra top padding and a
-   larger size across the site. Kept as-is so other sections don't shift. */
-.text-center {
-  padding-top: 4vh;
-  font-size: larger;
-}

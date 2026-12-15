@@ -211,7 +211,7 @@ Under the section heading, three light link cards (Email, LinkedIn, GitHub), thr
 Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Fraunces h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags ("Angular & TypeScript", "Enterprise platforms", "Accessibility", "UX design", "AI-assisted development") are small Paper Card pills. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
 
 ### Footer
-A dark band with three centered lines in small Footer Text (0.875rem): copyright, the "Created with 💡 Curiosity, 💜 Love, 🌟 Magic, and ☕ Tea" line, and an underlined link to the site's source. Decorative emoji are `aria-hidden` so screen readers hear the words only.
+One compact Surface Dark band (max 1140px, 1.75rem padding) with three items in Footer Text at 0.875rem: "© {year} Brenna Clark. All rights reserved.", "Created with curiosity, love, magic and tea", and an underlined "Browse the code on GitHub" link with a GitHub icon that brightens to On Dark on hover. Spread across one row on wide screens; stacked and centered below 760px.
 
 ## Do's and Don'ts
 
