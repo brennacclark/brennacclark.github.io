@@ -14,14 +14,22 @@ const About = () => {
         <p>
           I find it satisfying and rewarding to create an experience that helps
           the greatest number of people. I’m curious about how modern tools and
-          technology, such as AI, VR and AR, will continue to integrate our
-          everyday lives.
+          technology, such as AI, VR and AR, will continue to integrate into
+          our everyday lives.
         </p>
         <p>
           What will the future of human-tech relations look like? How can we
           create tools and experiences that adapt to the needs of the customers,
           industry, and modern society? And how can we continuously adapt in a
           responsible, ethical, and equitable way?
+        </p>
+        <p>
+          I get to work on those questions day to day. I design AI-assisted
+          development workflows in Claude Code, with agents that help with
+          architecture, code review and QA, and a person reviewing every step,
+          so the speed AI brings doesn&apos;t come at the cost of judgment and
+          accountability. I also focus on accessibility. A product isn&apos;t
+          equitable if some people can&apos;t use it.
         </p>
         {/* <h3 className="mt-5 mb-4">My Skills</h3>
             <p>

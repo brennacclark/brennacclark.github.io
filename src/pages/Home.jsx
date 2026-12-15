@@ -68,7 +68,9 @@ const Home = () => {
         <div className="hero__ring" aria-hidden="true"></div>
         <img
           className="hero__image"
-          src="/BrennaLogo.png"
+          src="/BrennaLogo.webp"
+          width="864"
+          height="936"
           alt="Illustrated portrait of Brenna"
         />
       </div>

@@ -3,6 +3,8 @@ import { Navbar, Container, Nav } from "react-bootstrap";
 import { Link } from "react-scroll";
 import ThemeToggle from "./ThemeToggle";
 
+// Each link has a real href, so keyboards can reach it and it still works
+// without JavaScript; react-scroll takes over the click for a smooth scroll.
 const Header = () => {
   const [expanded, setExpanded] = useState(false);
 
@@ -22,6 +24,7 @@ const Header = () => {
           <Link
             className="brand-text"
             to="home"
+            href="#home"
             spy={true}
             smooth={true}
             onClick={closeNav}
@@ -38,6 +41,7 @@ const Header = () => {
               <Link
                 className="nav-item"
                 to="about"
+            href="#about"
                 spy={true}
                 smooth={true}
                 onClick={closeNav}
@@ -49,6 +53,7 @@ const Header = () => {
               <Link
                 className="nav-item"
                 to="projects"
+            href="#projects"
                 spy={true}
                 smooth={true}
                 onClick={closeNav}
@@ -60,6 +65,7 @@ const Header = () => {
               <Link
                 className="nav-item"
                 to="contact"
+            href="#contact"
                 spy={true}
                 smooth={true}
                 onClick={closeNav}
