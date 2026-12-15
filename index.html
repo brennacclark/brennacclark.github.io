@@ -2,21 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <!-- "BC" monogram: SVG for modern browsers, .ico fallback, home-screen icon -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Brenna Clark</title>
 
     <!-- Install Styles for Entire App -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Roboto:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-3bdf03b9.js"></script>
-    <link rel="stylesheet" href="/assets/index-0c4a020e.css">
+    <!-- Set the color theme before the page draws, so there's no flash:
+         the visitor's saved choice, otherwise their device setting. -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CPK4FoGP.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BqzX9rn1.css">
   </head>
   <!-- Google tag (gtag.js) -->
   <script
@@ -34,6 +52,5 @@
   </script>
   <body>
     <div id="root"></div>
-    
   </body>
 </html>
