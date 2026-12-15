@@ -1,48 +1,133 @@
-/* Define CSS Variables for Common Colors and Values */
+/* Theme tokens. Light is the default; [data-theme="dark"] on <html> (set by
+   the script in index.html and the header toggle) swaps in the dark values. */
 :root {
-  --primary-color: rgba(255, 165, 79, 0.1); /* Adjust as needed */
-  --black-color: black;
-  --gray-color: gray;
-  --custom-link-color: #ffb778;
-  --noise-background: url("/noise.svg");
+  color-scheme: light;
+
+  --background-gradient-start: transparent;
+  --background-gradient-end: rgba(255, 165, 79, 0.1);
+  --background-image: url('/noise.svg');
+  --text-color: #000000;
+  --text-body: #2b2b2b;
+  --brand-text-color: var(--text-color);
+  --bio-text-color: var(--text-color);
+  --timeline-subtitle-style: italic;
+  --timeline-work-color: #c3cb98;
+  --timeline-education-color: #b89bbd;
+  --timeline-award-color: #ffb778;
+  --timeline-icon-glyph-color: #000000;
+  --footer-bg: #2b2622;
+  --footer-text-color: #c9bcae;
+  --footer-link-hover-color: #ffffff;
+  --box-shadow-color: rgba(0, 0, 0, 0.4);
+  --icon-color: var(--text-color);
+  --hovered-icon-color: var(--ink-soft);
+
+  /* Sunlit Studio palette */
+  --paper: #fdf6ef;
+  --paper-card: #fffbf6;
+  --sand: #efe6dc;
+  --ink-soft: #5b4636;
+  --apricot: #ffb778;
+  --ember: #c76a1a;
+  --ring-gold: #ffd700;
+  --surface-dark: #2b2622;
+
+  /* Lines and tints (ink at different strengths) */
+  --hairline: rgba(0, 0, 0, 0.12);
+  --line-soft: rgba(0, 0, 0, 0.15);
+  --line: rgba(0, 0, 0, 0.2);
+  --line-medium: rgba(0, 0, 0, 0.3);
+  --line-strong: rgba(0, 0, 0, 0.45);
+  --hover-tint: rgba(0, 0, 0, 0.05);
+
+  /* Primary buttons and the pressed filter chip */
+  --button-bg: var(--surface-dark);
+  --button-text: var(--paper);
+  --button-accent: var(--apricot);
+
+  /* The hand-drawn divider between sections */
+  --divider-color: var(--ink-soft);
+
+  /* Space between sections (one value, so every gap matches) */
+  --section-gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Type */
+  --font-body: Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
-/* Global Styles */
+/* Dark: the same studio after sunset. Warm deep-brown paper with its own
+   grain, slightly lighter cards, cream text. Timeline colors and apricot
+   keep their meanings. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background-gradient-end: rgba(255, 165, 79, 0.05);
+  --background-image: url('/noise-dark.svg');
+  --text-color: #f3ece4;
+  --text-body: #e2d8cd;
+  --footer-bg: #141210;
+  --box-shadow-color: rgba(0, 0, 0, 0.6);
+
+  --paper: #1c1916;
+  --paper-card: #26221e;
+  --sand: #332d28;
+  --ink-soft: #c9b8a6;
+
+  --hairline: rgba(255, 255, 255, 0.12);
+  --line-soft: rgba(255, 255, 255, 0.15);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-medium: rgba(255, 255, 255, 0.3);
+  --line-strong: rgba(255, 255, 255, 0.45);
+  --hover-tint: rgba(255, 255, 255, 0.07);
+
+  --button-bg: #f3ece4;
+  --button-text: #1c1916;
+  --button-accent: var(--ember);
+
+}
+
+/* Display type: Source Serif 4, a calm, sturdy serif for titles */
+.display-type {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* About.css */
 html,
 body {
   width: 100%;
-  background: linear-gradient(0deg, transparent, var(--primary-color)),
-    var(--noise-background);
+  font-family: var(--font-body);
+  color: var(--text-color);
+  background-color: var(--paper);
+  background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
+    var(--background-image);
 }
 
 body > div {
   height: 100%;
   overflow: scroll;
   -webkit-overflow-scrolling: touch;
-  background: linear-gradient(0deg, transparent, var(--primary-color)),
-    var(--noise-background);
+  background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
+    var(--background-image);
 }
 
-/* Specific Component Styles */
 .App {
-  background: linear-gradient(0deg, var(--primary-color), transparent),
-    var(--noise-background);
-}
-
-.brand-text,
-.nav-item,
-i {
-  color: var(--black-color);
+  background: linear-gradient(0deg, var(--background-gradient-end), transparent),
+    var(--background-image);
 }
 
 .brand-text {
+  font-family: var(--font-display);
   font-size: x-large;
-  font-weight: bolder;
+  font-weight: 700;
   text-decoration: none;
+  color: var(--brand-text-color);
 }
 
 .nav-item {
   text-decoration: none;
+  color: var(--text-color);
 }
 
 .container {
@@ -50,66 +135,188 @@ i {
   max-width: 1140px;
 }
 
-.home-bio,
-.vertical-timeline-element-subtitle {
+.home-bio {
+  font-size: larger;
   font-weight: bold;
+  color: var(--bio-text-color);
 }
 
 .vertical-timeline-element-subtitle {
-  font-style: italic;
+  font-style: var(--timeline-subtitle-style);
 }
 
-.project-card {
-  height: 100%;
+/* Timeline icons: center the glyph in the circle at every size. The glyph is
+   decorative (not interactive), so it does not pick up the global i:hover. */
+.timeline-icon {
   display: flex;
-  flex-direction: column;
-  text-wrap: nowrap;
-}
-
-.project-card .card-img-top {
-  object-fit: cover;
-  height: 25vh;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  height: 100%;
+  font-size: 1.125rem;
 }
 
-.project-card .card-body .badge {
-  flex-grow: 1;
-  margin-right: 10px;
-  margin-bottom: 5px;
+.timeline-icon i,
+.timeline-icon i:hover {
+  color: var(--timeline-icon-glyph-color);
 }
 
-.project-card:hover {
-  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
+@media only screen and (min-width: 1170px) {
+  .timeline-icon {
+    font-size: 1.75rem;
+  }
 }
 
-.custom-link,
-.custom-link:hover {
-  color: var(--custom-link-color);
-  text-decoration: none;
-}
 
-.custom-link:hover {
-  text-decoration: underline;
-}
-
-.noTextDecoration {
-  text-decoration: none;
-  color: var(--gray-color);
+i {
+  color: var(--icon-color);
 }
 
 i:hover {
-  color: var(--gray-color);
+  color: var(--hovered-icon-color);
 }
 
-/* Media Queries */
-@media screen and (max-width: 768px) {
-  .heroContainer {
+/* Footer: one warm charcoal band; stacks on small screens */
+.site-footer {
+  width: 100%;
+  margin-top: var(--section-gap);
+  background: var(--footer-bg);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--footer-text-color);
+}
+
+.site-footer__text {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .site-footer__inner {
     flex-direction: column;
-    padding: 0;
+    text-align: center;
+  }
+}
+
+/* Same muted tone at rest, brightens on hover, visible focus ring for
+   keyboard visitors */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--footer-text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-link i,
+.footer-link i:hover {
+  color: inherit;
+}
+
+.footer-link:hover {
+  color: var(--footer-link-hover-color);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--footer-link-hover-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Mobile menu button: borderless, like the rest of the header. Bootstrap's
+   focus ring stays for keyboard visitors. */
+.navbar-toggler {
+  border: none;
+  color: var(--text-color);
+}
+
+/* Fixed header on the same textured paper as the page */
+.site-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: none;
+  background: linear-gradient(0deg, var(--background-gradient-start), var(--background-gradient-end)),
+    var(--background-image);
+}
+
+/* Light/dark switch: a round icon button at the end of the header */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper-card);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.theme-toggle i,
+.theme-toggle i:hover {
+  color: inherit;
+}
+
+.theme-toggle:hover {
+  background: var(--hover-tint);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+/* On small screens the switch sits beside the menu button, not inside it */
+@media (max-width: 991.98px) {
+  .site-header .container {
+    flex-wrap: wrap;
   }
 
-  .textSection,
-  .profileImage {
-    padding: 0;
+  .site-header .theme-toggle {
+    order: 1;
+    margin-left: auto;
+    margin-right: 0.25rem;
   }
+
+  .site-header .navbar-toggler {
+    order: 2;
+  }
+
+  .site-header .navbar-collapse {
+    order: 3;
+  }
+}
+
+
+/* Hand-drawn divider between sections (decorative), centered in the
+   section gap */
+.section-divider {
+  display: block;
+  width: min(24rem, 80%);
+  height: auto;
+  margin: var(--section-gap) auto;
+  color: var(--divider-color);
+}
+
+/* About intro paragraphs */
+.about-intro {
+  max-width: 44rem;
+  margin: 0 auto var(--section-gap);
+  padding: 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-align: center;
 }

@@ -1,0 +1,132 @@
+/* ---------- Contact ---------- */
+
+.contact {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.contact__channels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three across only when each card fits its address on one line */
+@media (min-width: 960px) {
+  .contact__channels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Each channel is one link styled as a light card */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.9rem;
+  background: var(--paper-card);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.contact-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sand);
+  font-size: 1.15rem;
+}
+
+.contact-card__icon i,
+.contact-card__icon i:hover {
+  color: var(--text-color);
+}
+
+.contact-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-card__label {
+  font-weight: 700;
+}
+
+/* Only break an address after its "@" (see the <wbr> in Contact.jsx) */
+.contact-card__detail {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.contact-card:hover {
+  color: var(--text-color);
+  box-shadow: 0 8px 16px 0 var(--box-shadow-color);
+}
+
+.contact-card:hover .contact-card__label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-card:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* Resume bar */
+.contact__resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.9rem;
+  background: var(--paper-card);
+}
+
+.contact__resume-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.contact__resume-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.contact__resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact__resume-actions .pill-button {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px);
+  }
+}

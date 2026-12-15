@@ -1,0 +1,251 @@
+/* ---------- Career timeline ---------- */
+
+.journey-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Filter chips */
+.journey__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 3rem;
+}
+
+.journey__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line-medium);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.journey__chip:hover {
+  background: var(--hover-tint);
+}
+
+.journey__chip[aria-pressed="true"] {
+  background: var(--button-bg);
+  border-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+.journey__chip:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.journey__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.journey__chip--work .journey__dot {
+  background: var(--timeline-work-color);
+}
+
+.journey__chip--education .journey__dot {
+  background: var(--timeline-education-color);
+}
+
+.journey__chip--award .journey__dot {
+  background: var(--timeline-award-color);
+}
+
+/* The trail */
+.journey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: calc(1.375rem - 1px);
+  border-left: 2px solid var(--line-soft);
+}
+
+.journey__stop {
+  position: relative;
+  padding-left: 4rem;
+}
+
+/* Stop markers: colored by kind, ink glyph, a paper ring to sit off the line */
+.journey__marker {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line-soft);
+  font-size: 1.05rem;
+}
+
+.journey__marker i,
+.journey__marker i:hover {
+  color: var(--timeline-icon-glyph-color);
+}
+
+.journey__stop--work .journey__marker {
+  background: var(--timeline-work-color);
+}
+
+.journey__stop--education .journey__marker {
+  background: var(--timeline-education-color);
+}
+
+.journey__stop--award .journey__marker {
+  background: var(--timeline-award-color);
+}
+
+/* Cards: a thin accent bar in the entry's kind color along the top */
+.journey__card {
+  position: relative;
+  padding: 1.4rem 1.5rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-top: 4px solid var(--accent-color, var(--timeline-work-color));
+  border-radius: 0.75rem;
+  background: var(--paper-card);
+}
+
+.journey__stop--work {
+  --accent-color: var(--timeline-work-color);
+}
+
+.journey__stop--education {
+  --accent-color: var(--timeline-education-color);
+}
+
+.journey__stop--award {
+  --accent-color: var(--timeline-award-color);
+}
+
+.journey__date {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.journey__title {
+  margin: 0 0 0.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.journey__org {
+  margin: 0 0 0.75rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.journey__text {
+  margin: 0 0 0.5rem;
+  line-height: 1.6;
+}
+
+.journey__text:last-child {
+  margin-bottom: 0;
+}
+
+/* "What's next": the end of the timeline. A dashed outline, like a stop
+   that hasn't been filled in yet. */
+.journey__stop--end .journey__marker {
+  border: 2px dashed var(--line-strong);
+  background: var(--paper-card);
+  box-shadow: none;
+}
+
+/* The end marker is card-colored, so its arrow follows the text color */
+.journey__stop--end .journey__marker i,
+.journey__stop--end .journey__marker i:hover {
+  color: var(--text-color);
+}
+
+.journey__stop--end .journey__card {
+  border: 2px dashed var(--line-medium);
+  background: transparent;
+}
+
+.journey__stop--end .journey__text {
+  margin-bottom: 1.1rem;
+}
+
+/* Wide screens: the trail runs down the middle and stops alternate sides,
+   tucked together so the layout doesn't leave big gaps */
+@media (min-width: 900px) {
+  .journey {
+    gap: 1.5rem;
+  }
+
+  .journey::before {
+    left: calc(50% - 1px);
+  }
+
+  .journey__stop {
+    width: 50%;
+    padding-left: 0;
+  }
+
+  .journey__stop + .journey__stop {
+    margin-top: -4rem;
+  }
+
+  .journey__stop--left {
+    align-self: flex-start;
+    padding-right: 3rem;
+  }
+
+  .journey__stop--right {
+    align-self: flex-end;
+    padding-left: 3rem;
+  }
+
+  .journey__stop--left .journey__marker {
+    left: auto;
+    right: -1.375rem;
+  }
+
+  .journey__stop--right .journey__marker {
+    left: -1.375rem;
+  }
+}
+
+/* Motion: stops fade up into view */
+@media (prefers-reduced-motion: no-preference) {
+  .journey__stop {
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .journey__stop:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

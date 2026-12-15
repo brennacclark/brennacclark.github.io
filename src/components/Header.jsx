@@ -1,20 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Navbar, Container, Nav } from "react-bootstrap";
 import { Link } from "react-scroll";
-import "font-awesome/css/font-awesome.min.css";
+import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
   const [expanded, setExpanded] = useState(false);
-
-  const headerStyle = {
-    boxShadow: "none",
-    background:
-      "linear-gradient(0deg, transparent, rgba(255, 165, 79, 0.1)), url('noise.svg')",
-    position: "fixed",
-    top: "0",
-    width: "100%",
-    zIndex: 100,
-  };
 
   const closeNav = () => {
     setExpanded(false);
@@ -25,7 +15,7 @@ const Header = () => {
       expanded={expanded}
       onToggle={() => setExpanded(!expanded)}
       expand="lg"
-      style={headerStyle}
+      className="site-header"
     >
       <Container>
         <Navbar.Brand>
@@ -39,14 +29,11 @@ const Header = () => {
             Brenna Clark
           </Link>
         </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="basic-navbar-nav"
-          onClick={() => setExpanded(expanded ? false : "expanded")}
-        >
-          <i className="fa fa-bars" style={{ color: "black" }}></i>
+        <Navbar.Toggle aria-controls="basic-navbar-nav">
+          <i className="fa-solid fa-bars" aria-hidden="true"></i>
         </Navbar.Toggle>
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ml-auto">
+          <Nav className="ms-auto">
             <Nav.Link as="div">
               <Link
                 className="nav-item"
@@ -82,6 +69,7 @@ const Header = () => {
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>
+        <ThemeToggle />
       </Container>
     </Navbar>
   );

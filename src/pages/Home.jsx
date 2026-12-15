@@ -1,85 +1,78 @@
-import React from 'react';
-import ToggleButton from "@mui/material/ToggleButton";
-import '../styles/Home.css';  // Importing the CSS file
-import { Link } from 'react-scroll';
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { scroller } from "react-scroll";
+import "../components/styles/Home.css";
 
-// Create the theme outside of the Home component
-const theme = createTheme({
-  palette: {
-    contrastThreshold: 4.5,
-    primary: {
-      main: "#ffb778", // Orange
-    },
-    secondary: {
-      main: "#C3CB98", // Olive
-    },
-    error: {
-      main: "#6BA3D6", // Blue
-    },
-  },
-});
+// From the resume's skills section, most central first
+const focusAreas = [
+  "Angular & TypeScript",
+  "RxJS",
+  "Ionic & Capacitor",
+  "Enterprise platforms",
+  "Internationalization (i18n)",
+  "Accessibility",
+  "Testing (Vitest, Jest, Cypress)",
+  "UX design",
+  "AI-assisted development",
+];
+
+const scrollTo = (section) => () =>
+  scroller.scrollTo(section, { smooth: true });
 
 const Home = () => {
   return (
-    <ThemeProvider theme={theme}>
-      <main className="main-content">
-        <div className="heroContainerStyle">
-          <div className="textSectionStyle">
-            <div>
-              <h2>Hey, I'm Brenna!</h2>
-            </div>
-            <div>
-              <p>All Things Tech</p>
-            </div>
-            <div className="buttonContainerStyle">
-              <ThemeProvider theme={theme}>
-                <Link to="about" spy={true} smooth={true}>
-                  <ToggleButton
-                    variant="secondary"
-                    color="primary"
-                    className="buttonStyle"
-                    value="story"
-                  >
-                    My story
-                  </ToggleButton>
-                </Link>
-                <Link to="contact" spy={true} smooth={true}>
-                  <ToggleButton
-                    variant="secondary"
-                    color="primary"
-                    className="buttonStyle"
-                    value="resume"
-                  >
-                    Resume
-                  </ToggleButton>
-                </Link>
-              </ThemeProvider>
-            </div>
-          </div>
-          <div className="imageContainerStyle">
-            <div className="profileImageStyle"></div>
-            <div className="profileCircleStyle"></div>
-          </div>
-        </div>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero__text">
+        <p className="hero__kicker">Front-end software engineer</p>
+        <h1 id="hero-title" className="hero__title display-type">
+          Hey, I&apos;m Brenna!
+        </h1>
 
-        {/* Hero Container */}
-        <div
-          className="home-bio"
-          style={{ textAlign: "center", padding: "0vh 15vw" }}
-        >
-          <p>
-            I am a User Experience Designer and Developer with a passion for
-            creating solutions that are both enjoyable and intuitive. With a
-            diverse mix of UX design, technical execution, and AV technology
-            expertise, I bring over 8 years of experience to the table. I am
-            comfortable at any point in the software lifecycle, from design to
-            execution to maintenance, ensuring that all components and elements
-            seamlessly blend with user interactions and perform optimally.
-          </p>
+        <ul className="hero__tags" aria-label="Focus areas">
+          {focusAreas.map((area) => (
+            <li key={area} className="tag">
+              {area}
+            </li>
+          ))}
+        </ul>
+
+        <p className="hero__bio">
+          I&apos;m a front-end software engineer with 11 years of software
+          experience, specializing in Angular and TypeScript for multi-tenant
+          web and mobile applications. I&apos;m experienced in framework
+          migrations, internationalization, accessibility and AI-assisted
+          development with Claude Code. My background includes eight years at
+          IBM in software development, quality engineering and technical
+          documentation.
+        </p>
+
+        <div className="hero__actions">
+          <button
+            type="button"
+            className="pill-button pill-button--primary"
+            onClick={scrollTo("contact")}
+          >
+            Get in touch
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            className="pill-button pill-button--ghost"
+            onClick={scrollTo("about")}
+          >
+            About me
+          </button>
         </div>
-      </main>
-    </ThemeProvider>
+      </div>
+
+      <div className="hero__portrait">
+        <div className="hero__glow" aria-hidden="true"></div>
+        <div className="hero__ring" aria-hidden="true"></div>
+        <img
+          className="hero__image"
+          src="/BrennaLogo.png"
+          alt="Illustrated portrait of Brenna"
+        />
+      </div>
+    </section>
   );
 };
 

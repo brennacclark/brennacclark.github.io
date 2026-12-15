@@ -20,18 +20,11 @@ Vite is a next-generation frontend build tool that significantly improves the de
 ✨💭✨ _I wanted to combine the rich functionality of a React app with the resource efficiency of a Vite app._
 
 
-### [Mineral Components](https://mui.com/) 
-
-Mineral Components is a powerful and flexible UI component library designed to make your development process smoother and more efficient. Built on top of the widely-used and respected Material-UI framework, it extends its capabilities and offers additional features to bring your React-based projects to the next level.
-
-✨💭✨ _I love the aesthetics and simplicity of Material Components._
-
-
 ### [React Bootstrap](https://react-bootstrap.netlify.app/)
 
 React Bootstrap is a front-end framework that merges the versatility of React and the styling ease of Bootstrap. Built as an alternative to the standard Bootstrap JavaScript, it provides React-based components that make it easier than ever to create visually appealing, responsive designs.
 
-✨💭✨ _I found the layout components such as Navbar, Container, Row, and Col to be invaluable in designing and implementing the layout._
+✨💭✨ _I use it for the responsive navbar; everything else is styled with plain CSS and a small set of design tokens, described in [DESIGN.md](DESIGN.md)._
 
 ### [React Scroll](https://www.npmjs.com/package/react-scroll)
 
@@ -39,12 +32,17 @@ React Scroll is a lightweight library that adds smooth scrolling and scrollspy f
 
 ✨💭✨ To give the site a modern feel, I wanted to incorporate effects that automatically scroll to the appropriate elements.
 
-### [React Vertical Timeline](https://www.npmjs.com/package/react-vertical-timeline-component)
+### Custom career timeline
 
-React Vertical Timeline Component is a specialized library focused on delivering easy-to-use, stylish vertical timelines for your React applications. This npm package allows developers to showcase a sequence of events, milestones, or tasks in a vertical layout, which can be particularly useful for portfolios, project timelines, or process outlines.
+The "My Journey" timeline is built from scratch with plain React and CSS: filter chips for work, education and awards, stops that fade in as you scroll (unless you've asked your device to reduce motion), and a "What's next" card at the end.
 
-✨💭✨ _Similar to React Scroll, I utilized the vertical timeline to depict my tech journey, aiming to make users feel as if they were joining me on this adventure._
+✨💭✨ _I started with a timeline library, but building my own gave me full control over the look, the filters and accessibility._
 
+### Light & dark mode
+
+The whole site runs on CSS custom properties, so a single `data-theme` attribute switches between a warm, sunlit light theme and a cozy dark one. It follows your device setting until you pick a theme with the switch in the header, and then it remembers your choice.
+
+✨💭✨ _Same studio, after sunset._
 
 ### [Playwright](https://playwright.dev)
 
@@ -53,3 +51,32 @@ Playwright is a versatile end-to-end testing framework designed for testing mode
 ✨💭✨ _I wanted to use a UI testing framework to verify functionality and quality before I push to deployment. I decided on Playwright because I may be using it in the future, and wanted to familiarize myself with how it works._ 
 
 ### Honorary Mentions to HTML, CSS, and pure Javascript for always being there ❤️
+
+
+<hr>
+
+## Getting started
+
+You'll need [Node.js](https://nodejs.org/) installed.
+
+```bash
+npm install        # install dependencies
+npm run dev        # start the dev server at http://localhost:5173
+npm run lint       # check the code with ESLint
+npm run build      # build the site into dist/
+npx playwright test  # run the end-to-end tests (Chromium, Firefox and WebKit)
+npm run deploy     # build and publish to GitHub Pages
+```
+
+The first time you run the tests, install the browsers with `npx playwright install`.
+
+## Project layout
+
+- `src/pages/`: the page sections (Home, About, Career Timeline, Projects, Contact)
+- `src/components/`: shared pieces such as the header, footer, section headings, project cards and theme switch
+- `src/data/`: the content! `timeline.js` and `projects.js` hold every timeline stop and project card, so updating the site usually means editing just these files
+- `src/App.css`: the light and dark theme tokens and global styles
+- `public/`: images, the résumé PDF and the paper textures
+- `tests/`: Playwright tests
+- `DESIGN.md`: the design system (colors, type, spacing and components)
+

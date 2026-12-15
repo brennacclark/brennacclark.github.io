@@ -1,49 +1,24 @@
-// src/components/Footer.jsx
-
-import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-
 const Footer = () => {
-  const footerStyle = {
-    width: "100%",
-    zIndex: "1030",
-    backgroundColor: "gray",
-  };
-
-  const footerTextStyle = {
-    fontSize: "1.8vh",
-    padding: "10px",
-    color: "gray",
-    
-  };
-
   return (
-    <footer className="bg-dark text-white mt-5" style={footerStyle}>
-      <Container>
-        <Row>
-          <Col className="text-center" style={footerTextStyle}>
-            ©️ 2023 - Brenna Clark - All rights reserved
-          </Col>
-        </Row>
-        <Row>
-          <Col className="text-center" style={footerTextStyle}>
-            🌿🔮✨ Created with 💡 Curiosity, 💜 Love, 🌟 Magic, and ☕ Tea
-            ✨🔮🌿
-          </Col>
-        </Row>
-        <Row>
-          <Col className="text-center" style={footerTextStyle}>
-            <a
-              href="https://github.com/brennacclark/brennacclark.github.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="noTextDecoration"
-            >
-              Browse the code on GitHub 👀
-            </a>
-          </Col>
-        </Row>
-      </Container>
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <p className="site-footer__text">
+          © {new Date().getFullYear()} Brenna Clark. All rights reserved.
+        </p>
+        <p className="site-footer__text">
+          Created with curiosity, love, magic and tea
+        </p>
+        <a
+          className="footer-link"
+          href="https://github.com/brennacclark/brennacclark.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i className="fa-brands fa-github" aria-hidden="true"></i>
+          Browse the code on GitHub
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
     </footer>
   );
 };
