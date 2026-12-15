@@ -29,6 +29,9 @@
   --surface-dark: #2b2622;
   --hairline: rgba(0, 0, 0, 0.12);
 
+  /* Space between sections (one value, so every gap matches) */
+  --section-gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+
   /* Type */
   --font-body: Roboto, Helvetica, Arial, sans-serif;
   --font-display: Fraunces, Georgia, "Times New Roman", serif;
@@ -126,7 +129,7 @@ i:hover {
 /* Footer: one warm charcoal band; stacks on small screens */
 .site-footer {
   width: 100%;
-  margin-top: 3rem;
+  margin-top: var(--section-gap);
   background: var(--surface-dark);
 }
 
@@ -187,18 +190,20 @@ i:hover {
 }
 
 
-/* Hand-drawn divider between sections (decorative) */
+/* Hand-drawn divider between sections (decorative). Sized with width, not a
+   transform, so the space it takes up matches what you see. */
 .section-divider {
   display: block;
-  width: 100%;
-  margin-top: 2rem;
-  transform: scale(0.5);
+  width: min(40rem, 60%);
+  height: auto;
+  margin: var(--section-gap) auto;
 }
 
 /* About intro paragraphs */
 .about-intro {
-  max-width: 42rem;
-  margin: 0 auto 1rem;
+  max-width: 44rem;
+  margin: 0 auto var(--section-gap);
+  padding: 0 1rem;
   font-size: 1.125rem;
   line-height: 1.7;
   text-align: center;

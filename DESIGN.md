@@ -157,10 +157,10 @@ Fraunces brings warmth and polish at large sizes; Roboto keeps running text clea
 ## Layout
 
 - **Structure:** a single scrolling page with Home, About, Projects and Contact sections linked by smooth scrolling (react-scroll) from a fixed header.
-- **Container:** Bootstrap `.container` capped at 1140px. Text-heavy blocks are centered (`col-md-10 offset-md-1`, or 15vw side padding for the bio).
-- **Hero:** two columns (text, then portrait) in a 1140px grid, about 1.1 : 0.9. Stacks below 860px, portrait first.
+- **Container:** content is capped at 1140px (hero, footer, header) or 1040px (timeline, projects); text blocks such as the About intro are centered at about 44rem with 1rem side padding.
+- **Hero:** two columns (text, then portrait) in a 1140px grid, about 1.1 : 0.9, sized to its content (no full-screen minimum height). Stacks below 860px, portrait first.
 - **Projects:** a two-up card grid (`md=5` columns, centered) that stacks on small screens; cards are equal height.
-- **Rhythm:** sections are separated by a decorative `spacer.svg` divider at 50% scale; inside sections, spacing uses viewport units (`10vh`, `4vh`) and small fixed steps (5/10/20px).
+- **Rhythm:** one gap, `--section-gap` (`clamp(3rem, 2rem + 4vw, 5.5rem)`: about 48px on phones, 83px on a 1280px screen), separates every section, and the decorative `spacer.svg` divider (min(40rem, 60%) wide, sized with width rather than a transform) sits in the middle of it. Each section heading sits 2.5rem above its content. Sections, headings and the footer add no extra padding of their own, so gaps never stack.
 - **Breakpoints:** 768px (custom hero stack) and Bootstrap `lg` 992px (nav collapses to a hamburger below it).
 
 ## Elevation & Depth
