@@ -1,19 +1,18 @@
-// A short hand-drawn wave between sections. Decorative, so hidden from
-// assistive tech; its color comes from --divider-color so it follows the theme.
+// The hand-drawn divider between sections: a large tapered chevron between
+// two small ones. Decorative, so hidden from assistive tech; filled with
+// currentColor so it follows --divider-color and the theme.
 const SectionDivider = () => (
   <svg
     className="section-divider"
-    viewBox="0 0 120 16"
+    viewBox="0 28 724 54"
     aria-hidden="true"
     focusable="false"
   >
-    <path
-      d="M3 8 Q 12 1 21 8 T 39 8 T 57 8 T 75 8 T 93 8 T 111 8"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
+    <g fill="currentColor">
+      <path d="m360.34,32.62c1.85-.06,4.21.02,6.03.17,7.27.59,114.39,21.58,132.29,24.63h73.34l.23,5.91c-9.6,1.87-70.83,13.01-74.96,13.23-1,.05-5.46.05-6.5,0-8.89-.44-110.76-20.42-129.04-23.3q-58.02,10.82-116.04,21.64c-9.83,1.31-11.58,2.46-22.28,1.16-8.4-1.02-58.39-10.37-71.25-12.73q.12-2.95.23-5.91h72.87c37.4-6.5,73.27-14.18,110.47-20.8,4.68-.83,20.89-3.87,24.6-3.99Z" />
+      <path d="m55.82,54.6c.44-.02,1,0,1.43.04,1.72.14,27.05,5.1,31.29,5.83h17.35l.05,1.4c-2.27.44-16.75,3.08-17.73,3.13-.24.01-1.29.01-1.54,0-2.1-.1-26.2-4.83-30.52-5.51l-27.45,5.12c-2.32.31-2.74.58-5.27.28-1.99-.24-13.81-2.45-16.85-3.01l.05-1.4h17.24c8.85-1.54,17.33-3.35,26.13-4.92,1.11-.2,4.94-.91,5.82-.94Z" />
+      <path d="m666.76,53.32c.44-.02,1,0,1.43.04,1.72.14,27.05,5.1,31.29,5.83h17.35l.05,1.4c-2.27.44-16.75,3.08-17.73,3.13-.24.01-1.29.01-1.54,0-2.1-.1-26.2-4.83-30.52-5.51q-13.72,2.56-27.45,5.12c-2.32.31-2.74.58-5.27.28-1.99-.24-13.81-2.45-16.85-3.01l.05-1.4h17.24c8.85-1.54,17.33-3.35,26.13-4.92,1.11-.2,4.94-.91,5.82-.94Z" />
+    </g>
   </svg>
 );
 

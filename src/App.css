@@ -45,8 +45,8 @@
   --button-text: var(--paper);
   --button-accent: var(--apricot);
 
-  /* The wave between sections */
-  --divider-color: var(--ember);
+  /* The hand-drawn divider between sections */
+  --divider-color: var(--ink-soft);
 
   /* Space between sections (one value, so every gap matches) */
   --section-gap: clamp(3rem, 2rem + 4vw, 5.5rem);
@@ -85,7 +85,6 @@
   --button-text: #1c1916;
   --button-accent: var(--ember);
 
-  --divider-color: #e08a45;
 }
 
 /* Display type: Fraunces with its soft, slightly wonky shapes turned on */
@@ -304,11 +303,11 @@ i:hover {
 }
 
 
-/* Short hand-drawn wave between sections (decorative), centered in the
+/* Hand-drawn divider between sections (decorative), centered in the
    section gap */
 .section-divider {
   display: block;
-  width: 7rem;
+  width: min(24rem, 80%);
   height: auto;
   margin: var(--section-gap) auto;
   color: var(--divider-color);
