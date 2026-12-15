@@ -96,7 +96,7 @@ const WhatsNext = ({ side }) => {
         </p>
         <button
           type="button"
-          className="pill-button pill-button--sun"
+          className="pill-button pill-button--primary"
           onClick={() => scroller.scrollTo("contact", { smooth: true })}
         >
           Get in touch

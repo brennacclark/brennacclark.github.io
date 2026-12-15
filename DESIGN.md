@@ -96,7 +96,7 @@ components:
 
 The site feels like a bright, friendly workspace you've been invited into. Every section sits on the same warm paper: a fine fractal-noise grain (`/noise.svg`) with a soft apricot glow that drifts down from the top of the page. Nothing is glossy or corporate; the texture and warmth say "made by a person", matching the first-person, playful voice in PRODUCT.md.
 
-Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: standout milestones and accents on dark surfaces. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Cards are light paper; a warm charcoal is kept for small accents (the primary button, the "What's next" card) and the footer.
+Over that paper, color is used sparingly and with meaning. Apricot is the studio's sunlight: standout milestones and accents on dark surfaces. Sage and blue appear mostly in the career timeline, where they code each entry by kind. Cards are light paper; a warm charcoal is kept for small accents (the primary buttons, the pressed filter chip) and the footer.
 
 Surfaces stay flat at rest and lift only when touched, so the page reads calm and handmade while still responding to the visitor.
 
@@ -113,7 +113,7 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 A warm, sunlit palette: apricot light on cream paper, with garden sage and sky blue as quiet supporting codes.
 
 ### Primary
-- **Primary / Apricot** (#FFB778): the site's highlight color. Text and icons on Surface Dark (the "What's next" title, the primary button's arrow), the Sun button fill, and award/milestone icons on the timeline. Variables: `--link-color`, `--timeline-award-color`.
+- **Primary / Apricot** (#FFB778): the site's highlight color. Icons on Surface Dark (the primary button's arrow) and award/milestone markers on the timeline. Variables: `--link-color`, `--timeline-award-color`.
 
 ### Secondary
 - **Secondary / Sage** (#C3CB98): work and experience entries on the career timeline (icon background). Variable: `--timeline-work-color`.
@@ -131,7 +131,7 @@ A warm, sunlit palette: apricot light on cream paper, with garden sage and sky b
 - **Ink** (#000000): body text, brand name, nav items, icons, and the glyphs inside timeline icons (7.8–12.3:1 on Sage, Blue and Apricot). Variables: `--text-color`, `--brand-text-color`, `--bio-text-color`, `--icon-color`, `--timeline-icon-glyph-color`.
 - **Muted** (#808080): hover states for links and icons, and badge text. Variables: `--hovered-link-color`, `--hovered-icon-color`, `--badge-color`.
 - **Footer Text** (#C9BCAE, a warm gray): footer copy and link on Surface Dark (8:1); the link brightens to On Dark on hover. Variables: `--footer-text-color`, `--footer-link-hover-color`.
-- **Surface Dark** (#2B2622, a warm charcoal, `--surface-dark`): the footer, the primary button, the pressed filter chip and the "What's next" card. Kept to small areas; large dark panels felt too heavy on the paper.
+- **Surface Dark** (#2B2622, a warm charcoal, `--surface-dark`): the footer, the primary buttons and the pressed filter chip. Kept to small areas; large dark panels felt too heavy on the paper.
 - **On Dark** (#FFFFFF): text on dark fills, and the footer link's hover and focus ring.
 
 ### Named Rules
@@ -191,7 +191,7 @@ Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its bac
 `SectionHeading` gives every section the same opening: an uppercase Ink Soft kicker between two short Ember rules ("About", "Experience", "Selected work", "Contact"), a Fraunces title, and an optional Ink Soft intro line. Centered, max 42rem wide.
 
 ### Buttons
-Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me"): transparent with an Ink outline. **Sun** (on dark surfaces): Apricot fill with Ink text. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. They are native `<button>`s that scroll to their section.
+Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me", "View resume"): transparent with an Ink outline. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. In the hero and timeline they are native `<button>`s that scroll to their section; in Contact they are links.
 
 ### Project Cards
 Light paper cards, matching the timeline, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Paper Card with a Hairline outline and 0.9rem corners: a full-width 16:10 image on a sand (#EFE6DC) well with a Hairline below it (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Ink Soft role · years line, a Fraunces Ink title, a one-line summary from the résumé in #333, outlined tag pills, and an Ink "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
@@ -202,7 +202,7 @@ Small outlined pills on project cards (1px, 20% black, Ink text) naming the tech
 ### Career Timeline (Signature Component)
 "My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.
 
-Filter chips above the timeline (Everything, Work, Education, Awards, each with a dot in its kind color) use `aria-pressed`, and a polite live region announces how many stops are showing. The timeline always ends with "What's next": a Surface Dark card with an Apricot title and a Sun "Get in touch" button to Contact. Stops fade up as they scroll into view, except under `prefers-reduced-motion`. Entries live in `src/data/timeline.js`.
+Filter chips above the timeline (Everything, Work, Education, Awards, each with a dot in its kind color) use `aria-pressed`, and a polite live region announces how many stops are showing. The timeline always ends with "What's next": a transparent card with a 2px dashed outline (30% black), like a stop not yet filled in, with a matching dashed marker and a Primary "Get in touch" button to Contact. Stops fade up as they scroll into view, except under `prefers-reduced-motion`. Entries live in `src/data/timeline.js`.
 
 ### Contact
 Under the section heading, three light link cards (Email, LinkedIn, GitHub), three across from 960px and stacked below that. Each card is Paper Card with a Hairline outline and 0.9rem corners: an Ink icon in a sand (#EFE6DC) circle, a bold label, and the address or handle in Ink Soft (addresses only break after the "@"). Cards lift on hover with the label underlined; focus draws a 3px Ink ring. Below them, a résumé bar in the same card style: a Fraunces "Resume" title with "PDF, updated 2026", a Ghost "View resume" pill (new tab) and a Primary "Download resume" pill.

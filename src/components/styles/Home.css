@@ -70,7 +70,7 @@
   gap: 0.85rem;
 }
 
-/* ---------- Pill buttons (hero and timeline) ---------- */
+/* ---------- Pill buttons (hero, timeline and contact) ---------- */
 
 .pill-button {
   display: inline-flex;
@@ -103,17 +103,6 @@
   color: var(--text-color);
 }
 
-.pill-button--sun {
-  background: var(--apricot);
-  border-color: var(--apricot);
-  color: var(--text-color);
-}
-
-.pill-button--sun i,
-.pill-button--sun i:hover {
-  color: var(--text-color);
-}
-
 .pill-button:hover {
   box-shadow: 0 8px 16px 0 var(--box-shadow-color);
 }
@@ -121,11 +110,6 @@
 .pill-button:focus-visible {
   outline: 2px solid var(--text-color);
   outline-offset: 3px;
-}
-
-/* On dark surfaces the focus ring has to be light */
-.pill-button--sun:focus-visible {
-  outline-color: var(--paper);
 }
 
 /* ---------- Portrait ---------- */

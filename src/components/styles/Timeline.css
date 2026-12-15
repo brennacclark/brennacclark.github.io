@@ -173,24 +173,17 @@
   margin-bottom: 0;
 }
 
-/* "What's next": the end of the timeline, on a dark card */
+/* "What's next": the end of the timeline. A dashed outline, like a stop
+   that hasn't been filled in yet. */
 .journey__stop--end .journey__marker {
-  background: var(--surface-dark);
-}
-
-.journey__stop--end .journey__marker i,
-.journey__stop--end .journey__marker i:hover {
-  color: var(--apricot);
+  border: 2px dashed rgba(0, 0, 0, 0.45);
+  background: var(--paper-card);
+  box-shadow: none;
 }
 
 .journey__stop--end .journey__card {
-  border-color: var(--surface-dark);
-  background: var(--surface-dark);
-  color: var(--paper);
-}
-
-.journey__stop--end .journey__title {
-  color: var(--apricot);
+  border: 2px dashed rgba(0, 0, 0, 0.3);
+  background: transparent;
 }
 
 .journey__stop--end .journey__text {
