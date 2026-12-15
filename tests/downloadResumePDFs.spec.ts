@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test('resume PDF downloads with the expected filename', async ({ page }) => {
   await page.goto('/');
 
-  // Go to Contact section
-  await page.getByRole('navigation').getByText('Contact', { exact: true }).click();
-
+  // Click the link directly (Playwright scrolls it into view). Going through
+  // the nav first started a smooth scroll that could move the page mid-click,
+  // so the click sometimes landed on "View resume" instead.
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download resume' }).click();
   const download = await downloadPromise;
