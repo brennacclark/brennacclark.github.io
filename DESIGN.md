@@ -102,7 +102,7 @@ Surfaces stay flat at rest and lift only when touched, so the page reads calm an
 
 **Key Characteristics:**
 - Warm textured paper (noise grain + apricot glow) behind every section, including the fixed header.
-- Two families: Fraunces (a warm editorial serif) for the name, section titles and timeline titles; Roboto for everything else.
+- Two families: Source Serif 4 (a calm, sturdy serif) for the name, section titles and timeline titles; Roboto for everything else.
 - Warm but professional: the audience is mostly enterprise and financial software, so personality comes from the paper, the portrait and the voice, not from decoration.
 - Color carries meaning: apricot = highlight/action, sage = work, plum = education.
 - Flat surfaces that lift with a shadow on hover.
@@ -148,16 +148,16 @@ The same studio after sunset. Every color comes from a token in `App.css`; `[dat
 
 ## Typography
 
-**Fonts:** Fraunces (variable, SOFT 30 and no WONK, via the `.display-type` class and `--font-display`) for display text, and Roboto (300/400/500/700, `--font-body`) for everything else, both from Google Fonts. Font Awesome 6 (Free) provides iconography.
+**Fonts:** Source Serif 4 (variable, optical sizes 8–60, weights 400–700, via the `.display-type` class and `--font-display`) for display text, and Roboto (300/400/500/700, `--font-body`) for everything else, both from Google Fonts. Font Awesome 6 (Free) provides iconography.
 
-Fraunces brings warmth and polish at large sizes; Roboto keeps running text clean and familiar.
+Source Serif 4 gives titles a polished, trustworthy voice suited to enterprise and financial work (Fraunces was tried first but read as too quirky); Roboto keeps running text clean and familiar.
 
 ### Hierarchy
-- **Brand** (Fraunces 700, x-large): the "Brenna Clark" wordmark in the header.
-- **Hero** (Fraunces 600, `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, 1.05): "Hey, I'm Brenna!", the page's h1.
+- **Brand** (Source Serif 4 700, x-large): the "Brenna Clark" wordmark in the header.
+- **Hero** (Source Serif 4 600, `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, 1.05): "Hey, I'm Brenna!", the page's h1.
 - **Kicker** (Roboto 500, 0.875rem, uppercase, 0.08em tracking, Ink Soft): the small line above each title, with a short Ember rule.
-- **Section title** (Fraunces 600, `clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)`, 1.05): h2 section titles like "My Journey" and "My Projects".
-- **Card title** (Fraunces 600, 1.3rem): timeline stop titles (h3). Project card titles (Fraunces 600, 1.5rem, Ink) are h3 too.
+- **Section title** (Source Serif 4 600, `clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)`, 1.05): h2 section titles like "My Journey" and "My Projects".
+- **Card title** (Source Serif 4 600, 1.3rem): timeline stop titles (h3). Project card titles (Source Serif 4 600, 1.5rem, Ink) are h3 too.
 - **Body Lead** (400, 1.125rem, 1.65): the hero bio and About intro.
 - **Body** (400, 1rem, 1.5): all running text; section intros are centered at `larger` size.
 
@@ -195,27 +195,27 @@ The header has `box-shadow: none` and shares the page's paper texture, so it rea
 Quiet and integrated. A fixed Bootstrap navbar with the paper texture as its background, the bold "Brenna Clark" wordmark on the left and About / Projects / Contact links on the right in Ink with no underline, then a round theme switch (moon in light mode, sun in dark; a toggle button with `aria-pressed` and the name "Dark mode") that saves the choice in `localStorage`. Until a visitor picks, the site follows their device setting. Below 992px the links collapse to an Ink hamburger (Font Awesome `fa-bars`) that closes when a link is chosen; the theme switch stays visible beside it.
 
 ### Section Headings
-`SectionHeading` gives every section the same opening: an uppercase Ink Soft kicker between two short Ember rules ("About", "Experience", "Selected work", "Contact"), a Fraunces title, and an optional Ink Soft intro line. Centered, max 42rem wide.
+`SectionHeading` gives every section the same opening: an uppercase Ink Soft kicker between two short Ember rules ("About", "Experience", "Selected work", "Contact"), a Source Serif 4 title, and an optional Ink Soft intro line. Centered, max 42rem wide.
 
 ### Buttons
 Pills with a 2px outline, Roboto 700. **Primary** ("Get in touch"): Surface Dark fill, Paper text, Apricot arrow. **Ghost** ("About me", "View resume"): transparent with an Ink outline. On hover they rise 2px with the hover shadow; focus shows a 2px ring offset by 3px. In the hero and timeline they are native `<button>`s that scroll to their section; in Contact they are links.
 
 ### Project Cards
-Light paper cards, matching the timeline, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Paper Card with a Hairline outline and 0.9rem corners: a full-width 16:10 image on a sand (#EFE6DC) well with a Hairline below it (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Ink Soft role · years line, a Fraunces Ink title, a one-line summary from the résumé in #333, outlined tag pills, and an Ink "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
+Light paper cards, matching the timeline, in a responsive grid (two columns from about 46rem, max 1040px). Each card is Paper Card with a Hairline outline and 0.9rem corners: a full-width 16:10 image on a sand (#EFE6DC) well with a Hairline below it (an optional phone image on small screens, and a crop position for tall shots), then an uppercase Ink Soft role · years line, a Source Serif 4 Ink title, a one-line summary from the résumé in #333, outlined tag pills, and an Ink "Visit … ↗" call to action. The title link is stretched over the whole card, so the card is one click target and one link (its name ends "(opens in a new tab)"). On hover the card rises 4px with the hover shadow and the image zooms slightly; keyboard focus draws a 3px Ink ring around the card. Entries live in `src/data/projects.js`.
 
 ### Tags
 Small outlined pills on project cards (1px, 20% black, Ink text) naming the tech ("Angular", "Plaid", "Quality Assurance").
 
 ### Career Timeline (Signature Component)
-"My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Fraunces h3 title, an italic Ink Soft organization line and the description.
+"My Journey" runs along a thin vertical line (2px, 15% black): down the middle on wide screens (from 900px), with stops alternating sides and tucked together, and down the left edge on small screens. Each stop has a circular marker colored by kind (Sage = work, Blue = education/certification, Apricot = award or milestone) with an Ink Font Awesome glyph, a Paper ring and a visually hidden "Work" / "Education" / "Award" label. The card is Paper Card with a Hairline outline and a 4px top bar in the kind color; inside are an uppercase Ink Soft date, a Source Serif 4 h3 title, an italic Ink Soft organization line and the description.
 
 Filter chips above the timeline (Everything, Work, Education, Awards, each with a dot in its kind color) use `aria-pressed`, and a polite live region announces how many stops are showing. The timeline always ends with "What's next": a transparent card with a 2px dashed outline (30% black), like a stop not yet filled in, with a matching dashed marker and a Primary "Get in touch" button to Contact. Stops fade up as they scroll into view, except under `prefers-reduced-motion`. Entries live in `src/data/timeline.js`.
 
 ### Contact
-Under the section heading, three light link cards (Email, LinkedIn, GitHub), three across from 960px and stacked below that. Each card is Paper Card with a Hairline outline and 0.9rem corners: an Ink icon in a sand (#EFE6DC) circle, a bold label, and the address or handle in Ink Soft (addresses only break after the "@"). Cards lift on hover with the label underlined; focus draws a 3px Ink ring. Below them, a résumé bar in the same card style: a Fraunces "Resume" title with "PDF, updated 2026", a Ghost "View resume" pill (new tab) and a Primary "Download resume" pill.
+Under the section heading, three light link cards (Email, LinkedIn, GitHub), three across from 960px and stacked below that. Each card is Paper Card with a Hairline outline and 0.9rem corners: an Ink icon in a sand (#EFE6DC) circle, a bold label, and the address or handle in Ink Soft (addresses only break after the "@"). Cards lift on hover with the label underlined; focus draws a 3px Ink ring. Below them, a résumé bar in the same card style: a Source Serif 4 "Resume" title with "PDF, updated 2026", a Ghost "View resume" pill (new tab) and a Primary "Download resume" pill.
 
 ### Hero
-Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Fraunces h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags, drawn from the résumé's skills ("Angular & TypeScript", "RxJS", "Ionic & Capacitor", "Enterprise platforms", "Internationalization (i18n)", "Accessibility", "Testing (Vitest, Jest, Cypress)", "UX design", "AI-assisted development"), are small Paper Card pills that wrap onto as many rows as they need. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
+Two columns on wide screens: text on the left (kicker "Front-end software engineer", the Source Serif 4 h1, focus-area tags, bio, then the Primary and Ghost buttons) and the portrait on the right. Focus-area tags, drawn from the résumé's skills ("Angular & TypeScript", "RxJS", "Ionic & Capacitor", "Enterprise platforms", "Internationalization (i18n)", "Accessibility", "Testing (Vitest, Jest, Cypress)", "UX design", "AI-assisted development"), are small Paper Card pills that wrap onto as many rows as they need. The portrait (`BrennaLogo.png`, alt text "Illustrated portrait of Brenna") sits over a 4px Ring Gold circle with a soft Apricot glow behind it. Below 860px it stacks, portrait first, everything centered.
 
 ### Footer
 One compact Surface Dark band (max 1140px, 1.75rem padding) with three items in Footer Text at 0.875rem: "© {year} Brenna Clark. All rights reserved.", "Created with curiosity, love, magic and tea", and an underlined "Browse the code on GitHub" link with a GitHub icon that brightens to On Dark on hover. Spread across one row on wide screens; stacked and centered below 760px.
@@ -235,6 +235,6 @@ One compact Surface Dark band (max 1140px, 1.75rem padding) with three items in 
 - **Don't** use Muted (#808080) for small text: it is 3.9:1 on Surface Dark and 3.7:1 on paper, both under AA. Use Footer Text (#C9BCAE) on dark; on paper, use Ink. Today's link and icon hover states still use Muted.
 - **Don't** size text in viewport units (`vh`/`vw`); use rem so text follows zoom.
 - **Don't** add resting drop shadows or glossy effects; the studio is flat and matte.
-- **Don't** add a third typeface; Fraunces is for display text only and Roboto does the rest.
+- **Don't** add a third typeface; Source Serif 4 is for display text only and Roboto does the rest.
 - **Don't** set Ember text: it is for small graphic rules only.
 - **Don't** add whimsical decoration (doodles, tilted stickers, spinning elements); keep it warm but professional.

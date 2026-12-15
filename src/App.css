@@ -53,7 +53,7 @@
 
   /* Type */
   --font-body: Roboto, Helvetica, Arial, sans-serif;
-  --font-display: Fraunces, Georgia, "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 /* Dark: the same studio after sunset. Warm deep-brown paper with its own
@@ -87,11 +87,10 @@
 
 }
 
-/* Display type: Fraunces with its soft, slightly wonky shapes turned on */
+/* Display type: Source Serif 4, a calm, sturdy serif for titles */
 .display-type {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 30, "WONK" 0;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 /* About.css */
@@ -120,7 +119,6 @@ body > div {
 
 .brand-text {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 30, "WONK" 0;
   font-size: x-large;
   font-weight: 700;
   text-decoration: none;
