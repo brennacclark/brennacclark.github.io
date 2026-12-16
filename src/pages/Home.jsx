@@ -39,9 +39,7 @@ const Home = () => {
           experience, specializing in Angular and TypeScript for multi-tenant
           web and mobile applications. I&apos;m experienced in framework
           migrations, internationalization, accessibility and AI-assisted
-          development with Claude Code. My background includes eight years at
-          IBM in software development, quality engineering and technical
-          documentation.
+          development.
         </p>
 
         <div className="hero__actions">
